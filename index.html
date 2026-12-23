@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StudyRoom — Co-Working & Focus</title>
+    <style>
+        :root {
+            --bg: #121316;
+            --panel: #1a1c21;
+            --panel-2: #23262d;
+            --text: #e9ecf1;
+            --muted: #9aa3b2;
+            --accent: #7c9cff;
+            --accent-hover: #6588f8;
+            --success: #4ade80;
+            --warn: #fbbf24;
+            --danger: #f87171;
+            --border: #2c303a;
+            --radius: 14px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            background: var(--panel);
+            border-bottom: 1px solid var(--border);
+            padding: 12px 20px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .brand {
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--warn);
+            display: inline-block;
+        }
+
+        .dot.connected {
+            background: var(--success);
+        }
+
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        input,
+        select,
+        button,
+        textarea {
+            font-family: inherit;
+            font-size: 0.9rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--panel-2);
+            color: var(--text);
+            padding: 8px 10px;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: 2px solid var(--accent);
+            border-color: transparent;
+        }
+
+        button {
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.15s;
+        }
+
+        button.primary {
+            background: var(--accent);
+            color: #0e1015;
+            border: none;
+        }
+
+        button.primary:hover {
+            background: var(--accent-hover);
+        }
+
+        button.ghost:hover {
+            background: #2f333d;
+        }
+
+        main {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 1.15fr 1fr;
+            gap: 16px;
+            padding: 16px 20px;
+            max-width: 1400px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 980px) {
+            main {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            min-height: 420px;
+        }
+
+        .card h2 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .timer-display {
+            font-size: 4rem;
+            font-weight: 700;
+            text-align: center;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 2px;
+            margin: 10px 0 4px;
+        }
+
+        .timer-mode {
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        .timer-buttons,
+        .presets {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .presence-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: auto;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+        }
+
+        .presence-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--panel-2);
+            padding: 8px 10px;
+            border-radius: 8px;
+            font-size: 0.88rem;
+        }
+
+        .badge {
+            font-size: 0.75rem;
+            padding: 2px 8px;
+            border-radius: 999px;
+            background: var(--border);
+            color: var(--muted);
+        }
+
+        .badge.focusing {
+            background: rgba(74, 222, 128, 0.15);
+            color: var(--success);
+        }
+
+        .badge.break {
+            background: rgba(251, 191, 36, 0.15);
+            color: var(--warn);
+        }
+
+        .progress-bar {
+            height: 6px;
+            background: var(--panel-2);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: var(--success);
+            transition: width 0.25s;
+        }
+
+        .task-form {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .task-form input[type="text"] {
+            flex: 1;
+            min-width: 140px;
+        }
+
+        .task-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            overflow-y: auto;
+            max-height: 360px;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--panel-2);
+            padding: 10px;
+            border-radius: 8px;
+            font-size: 0.92rem;
+        }
+
+        .task-item.done span.text {
+            text-decoration: line-through;
+            color: var(--muted);
+        }
+
+        .task-item span.text {
+            flex: 1;
+            word-break: break-word;
+        }
+
+        .prio-low {
+            background: rgba(154, 163, 178, 0.18);
+            color: var(--muted);
+        }
+
+        .prio-med {
+            background: rgba(251, 191, 36, 0.18);
+            color: var(--warn);
+        }
+
+        .prio-high {
+            background: rgba(248, 113, 113, 0.18);
+            color: var(--danger);
+        }
+
+        .delete-btn {
+            background: transparent;
+            border: none;
+            color: var(--muted);
+            padding: 2px 6px;
+            font-size: 1rem;
+        }
+
+        .delete-btn:hover {
+            color: var(--danger);
+        }
+
+        .chat-box {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            overflow-y: auto;
+            max-height: 340px;
+            padding-right: 4px;
+        }
+
+        .msg {
+            background: var(--panel-2);
+            padding: 8px 10px;
+            border-radius: 10px;
+            font-size: 0.9rem;
+            line-height: 1.35;
+        }
+
+        .msg.mine {
+            background: rgba(124, 156, 255, 0.18);
+            border: 1px solid rgba(124, 156, 255, 0.3);
+        }
+
+        .msg-meta {
+            font-size: 0.75rem;
+            color: var(--muted);
+            margin-bottom: 3px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .chat-form {
+            display: flex;
+            gap: 8px;
+            margin-top: auto;
+        }
+
+        .chat-form input {
+            flex: 1;
+        }
+
+        .reactions {
+            display: flex;
+            gap: 6px;
+        }
+
+        .reactions button {
+            padding: 4px 8px;
+            font-size: 1rem;
+            background: var(--panel-2);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="brand">
+            <span id="statusDot" class="dot" title="Database connection"></span>
+            StudyRoom
+        </div>
+        <div class="controls">
+            <input id="nameInput" type="text" placeholder="Your name" maxlength="20" style="width:120px" />
+            <select id="statusSelect" title="Your status">
+                <option value="focusing">Focusing</option>
+                <option value="break">On Break</option>
+                <option value="idle">Idle</option>
+            </select>
+            <input id="roomInput" type="text" placeholder="Room code" maxlength="20" style="width:120px" />
+            <button id="joinBtn" class="primary">Join</button>
+            <button id="copyBtn" class="ghost">Copy Invite</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="card">
+            <h2>
+                Shared Timer
+                <span id="roomBadge" class="badge">COZY-101</span>
+            </h2>
+
+            <div>
+                <div id="timerDisplay" class="timer-display">25:00</div>
+                <div id="timerMode" class="timer-mode">Focus Session</div>
+            </div>
+
+            <div class="timer-buttons">
+                <button id="startPauseBtn" class="primary">Start</button>
+                <button id="resetBtn" class="ghost">Reset</button>
+            </div>
+
+            <div class="presets">
+                <button class="ghost preset-btn" data-mins="25" data-label="Focus Session">25m Focus</button>
+                <button class="ghost preset-btn" data-mins="50" data-label="Deep Focus">50m Deep</button>
+                <button class="ghost preset-btn" data-mins="5" data-label="Short Break">5m Break</button>
+                <button class="ghost preset-btn" data-mins="15" data-label="Long Break">15m Break</button>
+            </div>
+
+            <div class="presence-list">
+                <strong style="font-size:0.85rem; color:var(--muted);">In this room</strong>
+                <div id="presenceContainer"></div>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>
+                Shared Goals
+                <span id="taskStats" class="badge">0 / 0 done</span>
+            </h2>
+
+            <div class="progress-bar">
+                <div id="progressFill" class="progress-fill"></div>
+            </div>
+
+            <form id="taskForm" class="task-form">
+                <input id="taskInput" type="text" placeholder="Add a goal or task..." required />
+                <select id="taskAssignee">
+                    <option value="Both">Both</option>
+                    <option value="Me">Me</option>
+                    <option value="Partner">Partner</option>
+                </select>
+                <select id="taskPriority">
+                    <option value="low">Low</option>
+                    <option value="med" selected>Med</option>
+                    <option value="high">High</option>
+                </select>
+                <button type="submit" class="primary">Add</button>
+            </form>
+
+            <div id="taskList" class="task-list"></div>
+        </section>
+
+        <section class="card">
+            <h2>
+                Room Chat
+                <div class="reactions">
+                    <button class="react-btn" data-emoji="🔥">🔥</button>
+                    <button class="react-btn" data-emoji="👏">👏</button>
+                    <button class="react-btn" data-emoji="☕">☕</button>
+                    <button class="react-btn" data-emoji="💪">💪</button>
+                </div>
+            </h2>
+
+            <div id="chatBox" class="chat-box"></div>
+
+            <form id="chatForm" class="chat-form">
+                <input id="chatInput" type="text" placeholder="Message your partner..." autocomplete="off" required />
+                <button type="submit" class="primary">Send</button>
+            </form>
+        </section>
+    </main>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+        import {
+            getDatabase, ref, set, push, update, remove, onValue, onDisconnect
+        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyDqnSxZWYLMFFfYoSkVKvhGJ4Vz4OL6Jpg",
+            authDomain: "studyroom-75a69.firebaseapp.com",
+            databaseURL: "https://studyroom-75a69-default-rtdb.firebaseio.com",
+            projectId: "studyroom-75a69",
+            storageBucket: "studyroom-75a69.firebasestorage.app",
+            messagingSenderId: "1018593343194",
+            appId: "1:1018593343194:web:dab89a04a0a3e686a997e3",
+            measurementId: "G-3XCQ8F0KFZ"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        const statusDot = document.getElementById("statusDot");
+        const nameInput = document.getElementById("nameInput");
+        const statusSelect = document.getElementById("statusSelect");
+        const roomInput = document.getElementById("roomInput");
+        const roomBadge = document.getElementById("roomBadge");
+        const joinBtn = document.getElementById("joinBtn");
+        const copyBtn = document.getElementById("copyBtn");
+
+        const timerDisplay = document.getElementById("timerDisplay");
+        const timerMode = document.getElementById("timerMode");
+        const startPauseBtn = document.getElementById("startPauseBtn");
+        const resetBtn = document.getElementById("resetBtn");
+
+        const presenceContainer = document.getElementById("presenceContainer");
+        const taskForm = document.getElementById("taskForm");
+        const taskInput = document.getElementById("taskInput");
+        const taskAssignee = document.getElementById("taskAssignee");
+        const taskPriority = document.getElementById("taskPriority");
+        const taskList = document.getElementById("taskList");
+        const taskStats = document.getElementById("taskStats");
+        const progressFill = document.getElementById("progressFill");
+
+        const chatBox = document.getElementById("chatBox");
+        const chatForm = document.getElementById("chatForm");
+        const chatInput = document.getElementById("chatInput");
+
+        const userId = localStorage.getItem("studyroom_uid") || ("u_" + Math.random().toString(36).slice(2, 9));
+        localStorage.setItem("studyroom_uid", userId);
+        nameInput.value = localStorage.getItem("studyroom_name") || "Student";
+
+        function getRoomFromHash() {
+            const match = window.location.hash.match(/room=([A-Za-z0-9_-]+)/);
+            return match ? match[1].toUpperCase() : "COZY-101";
+        }
+
+        let currentRoom = getRoomFromHash();
+        let timerState = { duration: 1500, remaining: 1500, running: false, endTime: null, label: "Focus Session" };
+        let unsubs = [];
+
+        onValue(ref(db, ".info/connected"), (snap) => {
+            statusDot.classList.toggle("connected", snap.val() === true);
+        });
+
+        function clearListeners() {
+            unsubs.forEach((fn) => fn());
+            unsubs = [];
+        }
+
+        function updatePresence() {
+            const name = nameInput.value.trim() || "Student";
+            localStorage.setItem("studyroom_name", name);
+            const userRef = ref(db, `rooms/${currentRoom}/presence/${userId}`);
+            set(userRef, {
+                name,
+                status: statusSelect.value,
+                updatedAt: Date.now()
+            });
+            onDisconnect(userRef).remove();
+        }
+
+        function formatTime(sec) {
+            const s = Math.max(0, Math.floor(sec));
+            const m = String(Math.floor(s / 60)).padStart(2, "0");
+            const rem = String(s % 60).padStart(2, "0");
+            return `${m}:${rem}`;
+        }
+
+        function renderTimer() {
+            let left = timerState.remaining;
+            if (timerState.running && timerState.endTime) {
+                left = Math.max(0, Math.round((timerState.endTime - Date.now()) / 1000));
+            }
+            timerDisplay.textContent = formatTime(left);
+            timerMode.textContent = timerState.label || "Focus Session";
+            startPauseBtn.textContent = timerState.running ? "Pause" : "Start";
+        }
+
+        function joinRoom(roomCode) {
+            clearListeners();
+            currentRoom = roomCode.trim().toUpperCase() || "COZY-101";
+            window.location.hash = `room=${currentRoom}`;
+            roomInput.value = currentRoom;
+            roomBadge.textContent = currentRoom;
+
+            updatePresence();
+
+            const unsubPresence = onValue(ref(db, `rooms/${currentRoom}/presence`), (snap) => {
+                const data = snap.val() || {};
+                presenceContainer.innerHTML = "";
+                Object.entries(data).forEach(([id, info]) => {
+                    const row = document.createElement("div");
+                    row.className = "presence-item";
+                    row.innerHTML = `
+            <span>${escapeHtml(info.name)} ${id === userId ? "(you)" : ""}</span>
+            <span class="badge ${info.status}">${escapeHtml(info.status)}</span>
+          `;
+                    presenceContainer.appendChild(row);
+                });
+            });
+
+            const unsubTimer = onValue(ref(db, `rooms/${currentRoom}/timer`), (snap) => {
+                timerState = snap.val() || { duration: 1500, remaining: 1500, running: false, endTime: null, label: "Focus Session" };
+                renderTimer();
+            });
+
+            const unsubTasks = onValue(ref(db, `rooms/${currentRoom}/tasks`), (snap) => {
+                const data = snap.val() || {};
+                const items = Object.entries(data);
+                const doneCount = items.filter(([, t]) => t.done).length;
+                taskStats.textContent = `${doneCount} / ${items.length} done`;
+                progressFill.style.width = items.length ? `${(doneCount / items.length) * 100}%` : "0%";
+
+                taskList.innerHTML = "";
+                items.forEach(([id, t]) => {
+                    const el = document.createElement("div");
+                    el.className = `task-item ${t.done ? "done" : ""}`;
+                    el.innerHTML = `
+            <input type="checkbox" ${t.done ? "checked" : ""} />
+            <span class="text">${escapeHtml(t.text)}</span>
+            <span class="badge">${escapeHtml(t.assignee || "Both")}</span>
+            <span class="badge prio-${t.priority || "med"}">${escapeHtml((t.priority || "med").toUpperCase())}</span>
+            <button class="delete-btn" title="Delete">&times;</button>
+          `;
+                    el.querySelector("input").addEventListener("change", (e) => {
+                        update(ref(db, `rooms/${currentRoom}/tasks/${id}`), { done: e.target.checked });
+                    });
+                    el.querySelector(".delete-btn").addEventListener("click", () => {
+                        remove(ref(db, `rooms/${currentRoom}/tasks/${id}`));
+                    });
+                    taskList.appendChild(el);
+                });
+            });
+
+            const unsubChat = onValue(ref(db, `rooms/${currentRoom}/messages`), (snap) => {
+                const data = snap.val() || {};
+                chatBox.innerHTML = "";
+                Object.values(data).forEach((m) => {
+                    const div = document.createElement("div");
+                    div.className = `msg ${m.uid === userId ? "mine" : ""}`;
+                    const time = m.ts ? new Date(m.ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
+                    div.innerHTML = `
+            <div class="msg-meta">
+              <strong>${escapeHtml(m.name || "Anon")}</strong>
+              <span>${time}</span>
+            </div>
+            <div>${escapeHtml(m.text)}</div>
+          `;
+                    chatBox.appendChild(div);
+                });
+                chatBox.scrollTop = chatBox.scrollHeight;
+            });
+
+            unsubs = [unsubPresence, unsubTimer, unsubTasks, unsubChat];
+        }
+
+        function escapeHtml(str) {
+            return String(str).replace(/[&<>"']/g, (c) => ({
+                "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+            }[c]));
+        }
+
+        joinBtn.addEventListener("click", () => joinRoom(roomInput.value));
+        nameInput.addEventListener("change", updatePresence);
+        statusSelect.addEventListener("change", updatePresence);
+
+        copyBtn.addEventListener("click", () => {
+            navigator.clipboard.writeText(window.location.href).then(() => {
+                copyBtn.textContent = "Copied!";
+                setTimeout(() => (copyBtn.textContent = "Copy Invite"), 1500);
+            });
+        });
+
+        startPauseBtn.addEventListener("click", () => {
+            const timerRef = ref(db, `rooms/${currentRoom}/timer`);
+            if (timerState.running) {
+                const remaining = Math.max(0, Math.round((timerState.endTime - Date.now()) / 1000));
+                set(timerRef, { ...timerState, running: false, remaining, endTime: null });
+            } else {
+                const endTime = Date.now() + timerState.remaining * 1000;
+                set(timerRef, { ...timerState, running: true, endTime });
+            }
+        });
+
+        resetBtn.addEventListener("click", () => {
+            set(ref(db, `rooms/${currentRoom}/timer`), {
+                ...timerState,
+                running: false,
+                remaining: timerState.duration,
+                endTime: null
+            });
+        });
+
+        document.querySelectorAll(".preset-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                const secs = Number(btn.dataset.mins) * 60;
+                set(ref(db, `rooms/${currentRoom}/timer`), {
+                    duration: secs,
+                    remaining: secs,
+                    running: false,
+                    endTime: null,
+                    label: btn.dataset.label
+                });
+            });
+        });
+
+        taskForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const text = taskInput.value.trim();
+            if (!text) return;
+            push(ref(db, `rooms/${currentRoom}/tasks`), {
+                text,
+                assignee: taskAssignee.value,
+                priority: taskPriority.value,
+                done: false,
+                createdAt: Date.now()
+            });
+            taskInput.value = "";
+        });
+
+        chatForm.addEventListener("submit", (e) => {
+            e.preventDefault();
+            const text = chatInput.value.trim();
+            if (!text) return;
+            push(ref(db, `rooms/${currentRoom}/messages`), {
+                uid: userId,
+                name: nameInput.value.trim() || "Student",
+                text,
+                ts: Date.now()
+            });
+            chatInput.value = "";
+        });
+
+        document.querySelectorAll(".react-btn").forEach((btn) => {
+            btn.addEventListener("click", () => {
+                push(ref(db, `rooms/${currentRoom}/messages`), {
+                    uid: userId,
+                    name: nameInput.value.trim() || "Student",
+                    text: btn.dataset.emoji,
+                    ts: Date.now()
+                });
+            });
+        });
+
+        setInterval(() => {
+            if (timerState.running) renderTimer();
+        }, 1000);
+
+        joinRoom(currentRoom);
+    </script>
+</body>
+
+</html>
