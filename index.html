@@ -1,1550 +1,1748 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-theme="glass">
-
-<head>
+  <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>StudyRoom — Co-Working &amp; Focus</title>
-    <link rel="icon" type="image/svg+xml"
-        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%237c9cff'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23ffffff' stroke-width='4.5'/%3E%3Cpath d='M32 22v11l7 5' fill='none' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%237c9cff'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23ffffff' stroke-width='4.5'/%3E%3Cpath d='M32 22v11l7 5' fill='none' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"
-        rel="stylesheet" />
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap"
+      rel="stylesheet" />
     <style>
-        :root,
-        [data-theme="glass"] {
-            --bg-base: #0b0d14;
-            --glow-1: rgba(99, 102, 241, 0.22);
-            --glow-2: rgba(56, 189, 248, 0.14);
-            --glow-3: rgba(168, 85, 247, 0.15);
-            --panel: rgba(20, 24, 36, 0.62);
-            --panel-2: rgba(30, 36, 54, 0.58);
-            --panel-solid: #181c29;
-            --text: #eef1f7;
-            --muted: #98a2b8;
-            --accent: #7c9cff;
-            --accent-hover: #6588f8;
-            --accent-text: #0b0d14;
-            --study-color: #7c9cff;
-            --break-color: #fbbf24;
-            --success: #4ade80;
-            --warn: #fbbf24;
-            --danger: #f87171;
-            --border: rgba(255, 255, 255, 0.09);
-            --border-strong: rgba(255, 255, 255, 0.16);
-            --shadow: 0 18px 48px rgba(0, 0, 0, 0.42);
-            --radius: 18px;
+      :root,
+      [data-theme="glass"] {
+        --bg-base: #0b0d14;
+        --glow-1: rgba(99, 102, 241, 0.22);
+        --glow-2: rgba(56, 189, 248, 0.14);
+        --glow-3: rgba(168, 85, 247, 0.15);
+        --panel: rgba(20, 24, 36, 0.62);
+        --panel-2: rgba(30, 36, 54, 0.58);
+        --panel-solid: #181c29;
+        --text: #eef1f7;
+        --muted: #98a2b8;
+        --accent: #7c9cff;
+        --accent-hover: #6588f8;
+        --accent-text: #0b0d14;
+        --study-color: #7c9cff;
+        --break-color: #fbbf24;
+        --success: #4ade80;
+        --warn: #fbbf24;
+        --danger: #f87171;
+        --border: rgba(255, 255, 255, 0.09);
+        --border-strong: rgba(255, 255, 255, 0.16);
+        --shadow: 0 18px 48px rgba(0, 0, 0, 0.42);
+        --radius: 18px;
+      }
+
+      [data-theme="espresso"] {
+        --bg-base: #14100d;
+        --glow-1: rgba(217, 119, 6, 0.16);
+        --glow-2: rgba(180, 83, 9, 0.12);
+        --glow-3: rgba(120, 53, 15, 0.2);
+        --panel: rgba(30, 23, 19, 0.72);
+        --panel-2: rgba(45, 35, 28, 0.65);
+        --panel-solid: #241b16;
+        --text: #f5ece3;
+        --muted: #b5a191;
+        --accent: #e0a458;
+        --accent-hover: #cc9046;
+        --accent-text: #14100d;
+        --study-color: #e0a458;
+        --break-color: #86efac;
+        --success: #86efac;
+        --warn: #fbbf24;
+        --danger: #f87171;
+        --border: rgba(255, 232, 210, 0.1);
+        --border-strong: rgba(255, 232, 210, 0.18);
+        --shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
+      }
+
+      [data-theme="light"] {
+        --bg-base: #f2f4f9;
+        --glow-1: rgba(99, 102, 241, 0.14);
+        --glow-2: rgba(56, 189, 248, 0.12);
+        --glow-3: rgba(236, 72, 153, 0.08);
+        --panel: rgba(255, 255, 255, 0.8);
+        --panel-2: rgba(241, 245, 252, 0.9);
+        --panel-solid: #ffffff;
+        --text: #151926;
+        --muted: #5d667a;
+        --accent: #4f6ef7;
+        --accent-hover: #3d5be0;
+        --accent-text: #ffffff;
+        --study-color: #4f6ef7;
+        --break-color: #d97706;
+        --success: #16a34a;
+        --warn: #d97706;
+        --danger: #dc2626;
+        --border: rgba(15, 23, 42, 0.1);
+        --border-strong: rgba(15, 23, 42, 0.18);
+        --shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family:
+          "Inter",
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        background-color: var(--bg-base);
+        color: var(--text);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        overflow-x: hidden;
+        position: relative;
+        transition:
+          background-color 0.35s ease,
+          color 0.35s ease;
+      }
+
+      .ambient-bg {
+        position: fixed;
+        inset: -20%;
+        z-index: -1;
+        pointer-events: none;
+        background:
+          radial-gradient(circle at 18% 22%, var(--glow-1), transparent 40%),
+          radial-gradient(circle at 82% 28%, var(--glow-2), transparent 42%),
+          radial-gradient(circle at 50% 82%, var(--glow-3), transparent 45%);
+        filter: blur(40px);
+        animation: drift 22s ease-in-out infinite alternate;
+      }
+
+      @keyframes drift {
+        0% {
+          transform: translate(0, 0) scale(1);
         }
-
-        [data-theme="espresso"] {
-            --bg-base: #14100d;
-            --glow-1: rgba(217, 119, 6, 0.16);
-            --glow-2: rgba(180, 83, 9, 0.12);
-            --glow-3: rgba(120, 53, 15, 0.2);
-            --panel: rgba(30, 23, 19, 0.72);
-            --panel-2: rgba(45, 35, 28, 0.65);
-            --panel-solid: #241b16;
-            --text: #f5ece3;
-            --muted: #b5a191;
-            --accent: #e0a458;
-            --accent-hover: #cc9046;
-            --accent-text: #14100d;
-            --study-color: #e0a458;
-            --break-color: #86efac;
-            --success: #86efac;
-            --warn: #fbbf24;
-            --danger: #f87171;
-            --border: rgba(255, 232, 210, 0.1);
-            --border-strong: rgba(255, 232, 210, 0.18);
-            --shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
+        50% {
+          transform: translate(3%, -2%) scale(1.04);
         }
-
-        [data-theme="light"] {
-            --bg-base: #f2f4f9;
-            --glow-1: rgba(99, 102, 241, 0.14);
-            --glow-2: rgba(56, 189, 248, 0.12);
-            --glow-3: rgba(236, 72, 153, 0.08);
-            --panel: rgba(255, 255, 255, 0.8);
-            --panel-2: rgba(241, 245, 252, 0.9);
-            --panel-solid: #ffffff;
-            --text: #151926;
-            --muted: #5d667a;
-            --accent: #4f6ef7;
-            --accent-hover: #3d5be0;
-            --accent-text: #ffffff;
-            --study-color: #4f6ef7;
-            --break-color: #d97706;
-            --success: #16a34a;
-            --warn: #d97706;
-            --danger: #dc2626;
-            --border: rgba(15, 23, 42, 0.1);
-            --border-strong: rgba(15, 23, 42, 0.18);
-            --shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+        100% {
+          transform: translate(-2%, 3%) scale(1.02);
         }
+      }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
+      @keyframes fadeSlideIn {
+        from {
+          opacity: 0;
+          transform: translateY(6px);
         }
-
-        body {
-            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-            background-color: var(--bg-base);
-            color: var(--text);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            overflow-x: hidden;
-            position: relative;
-            transition: background-color 0.35s ease, color 0.35s ease;
+        to {
+          opacity: 1;
+          transform: translateY(0);
         }
+      }
 
-        .ambient-bg {
-            position: fixed;
-            inset: -20%;
-            z-index: -1;
-            pointer-events: none;
-            background:
-                radial-gradient(circle at 18% 22%, var(--glow-1), transparent 40%),
-                radial-gradient(circle at 82% 28%, var(--glow-2), transparent 42%),
-                radial-gradient(circle at 50% 82%, var(--glow-3), transparent 45%);
-            filter: blur(40px);
-            animation: drift 22s ease-in-out infinite alternate;
+      @keyframes pulseDot {
+        0%,
+        100% {
+          box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.55);
         }
-
-        @keyframes drift {
-            0% {
-                transform: translate(0, 0) scale(1);
-            }
-
-            50% {
-                transform: translate(3%, -2%) scale(1.04);
-            }
-
-            100% {
-                transform: translate(-2%, 3%) scale(1.02);
-            }
+        50% {
+          box-shadow: 0 0 0 6px rgba(74, 222, 128, 0);
         }
+      }
 
-        @keyframes fadeSlideIn {
-            from {
-                opacity: 0;
-                transform: translateY(6px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
+      @keyframes floatUp {
+        0% {
+          opacity: 0;
+          transform: translateY(0) scale(0.7);
         }
-
-        @keyframes pulseDot {
-
-            0%,
-            100% {
-                box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.55);
-            }
-
-            50% {
-                box-shadow: 0 0 0 6px rgba(74, 222, 128, 0);
-            }
+        15% {
+          opacity: 1;
+          transform: translateY(-24px) scale(1.15);
         }
-
-        @keyframes floatUp {
-            0% {
-                opacity: 0;
-                transform: translateY(0) scale(0.7);
-            }
-
-            15% {
-                opacity: 1;
-                transform: translateY(-24px) scale(1.15);
-            }
-
-            100% {
-                opacity: 0;
-                transform: translateY(-210px) scale(0.95);
-            }
+        100% {
+          opacity: 0;
+          transform: translateY(-210px) scale(0.95);
         }
+      }
 
-        .reaction-layer {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 900;
-            overflow: hidden;
-        }
+      .reaction-layer {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 900;
+        overflow: hidden;
+      }
 
-        .floating-emoji {
-            position: absolute;
-            bottom: 40px;
-            font-size: 2rem;
-            animation: floatUp 2.2s ease-out forwards;
-            filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
-        }
+      .floating-emoji {
+        position: absolute;
+        bottom: 40px;
+        font-size: 2rem;
+        animation: floatUp 2.2s ease-out forwards;
+        filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
+      }
 
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(6, 8, 14, 0.72);
-            backdrop-filter: blur(10px);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 999;
-            padding: 20px;
-        }
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(6, 8, 14, 0.72);
+        backdrop-filter: blur(10px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 999;
+        padding: 20px;
+      }
 
-        .modal-overlay.hidden {
-            display: none;
-        }
+      .modal-overlay.hidden {
+        display: none;
+      }
 
-        .modal-card {
-            background: var(--panel-solid);
-            border: 1px solid var(--border-strong);
-            border-radius: var(--radius);
-            padding: 26px;
-            width: 100%;
-            max-width: 390px;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            box-shadow: var(--shadow);
-            animation: fadeSlideIn 0.25s ease;
-        }
+      .modal-card {
+        background: var(--panel-solid);
+        border: 1px solid var(--border-strong);
+        border-radius: var(--radius);
+        padding: 26px;
+        width: 100%;
+        max-width: 390px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        box-shadow: var(--shadow);
+        animation: fadeSlideIn 0.25s ease;
+      }
 
-        .modal-card h2 {
-            font-size: 1.25rem;
-            letter-spacing: -0.02em;
-        }
+      .modal-card h2 {
+        font-size: 1.25rem;
+        letter-spacing: -0.02em;
+      }
+      .modal-card p {
+        font-size: 0.9rem;
+        color: var(--muted);
+        line-height: 1.45;
+      }
 
-        .modal-card p {
-            font-size: 0.9rem;
-            color: var(--muted);
-            line-height: 1.45;
-        }
+      .field-group {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .field-group label {
+        font-size: 0.8rem;
+        color: var(--muted);
+        font-weight: 600;
+      }
 
-        .field-group {
-            display: flex;
-            flex-direction: column;
-            gap: 6px;
-        }
+      .visibility-toggle {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .visibility-toggle button {
+        background: var(--panel-2);
+        border: 1px solid var(--border);
+        color: var(--muted);
+        padding: 9px 10px;
+      }
+      .visibility-toggle button.active {
+        background: rgba(124, 156, 255, 0.18);
+        border-color: var(--accent);
+        color: var(--text);
+      }
 
-        .field-group label {
-            font-size: 0.8rem;
-            color: var(--muted);
-            font-weight: 600;
-        }
+      .modal-error {
+        color: var(--danger);
+        font-size: 0.84rem;
+        min-height: 1em;
+      }
+      .modal-actions {
+        display: flex;
+        gap: 8px;
+        justify-content: flex-end;
+      }
 
-        .visibility-toggle {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 8px;
-        }
+      header {
+        background: var(--panel);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--border);
+        padding: 12px 22px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        position: sticky;
+        top: 0;
+        z-index: 20;
+      }
 
-        .visibility-toggle button {
-            background: var(--panel-2);
-            border: 1px solid var(--border);
-            color: var(--muted);
-            padding: 9px 10px;
-        }
+      .brand {
+        font-weight: 700;
+        font-size: 1.08rem;
+        letter-spacing: -0.02em;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+      }
 
-        .visibility-toggle button.active {
-            background: rgba(124, 156, 255, 0.18);
-            border-color: var(--accent);
-            color: var(--text);
-        }
+      .dot {
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--warn);
+        display: inline-block;
+        transition: background 0.3s;
+      }
+      .dot.connected {
+        background: var(--success);
+      }
 
-        .modal-error {
-            color: var(--danger);
-            font-size: 0.84rem;
-            min-height: 1em;
-        }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+      }
 
-        .modal-actions {
-            display: flex;
-            gap: 8px;
-            justify-content: flex-end;
-        }
+      input,
+      select,
+      button {
+        font-family: inherit;
+        font-size: 0.88rem;
+        border-radius: 10px;
+        border: 1px solid var(--border);
+        background: var(--panel-2);
+        color: var(--text);
+        padding: 8px 11px;
+        transition: all 0.18s ease;
+      }
 
-        header {
-            background: var(--panel);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border-bottom: 1px solid var(--border);
-            padding: 12px 22px;
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            position: sticky;
-            top: 0;
-            z-index: 20;
-        }
+      input:focus,
+      select:focus {
+        outline: none;
+        border-color: var(--accent);
+        box-shadow: 0 0 0 3px rgba(124, 156, 255, 0.2);
+      }
 
-        .brand {
-            font-weight: 700;
-            font-size: 1.08rem;
-            letter-spacing: -0.02em;
-            display: flex;
-            align-items: center;
-            gap: 9px;
-        }
+      button {
+        cursor: pointer;
+        font-weight: 600;
+      }
+      button:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+      }
 
-        .dot {
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            background: var(--warn);
-            display: inline-block;
-            transition: background 0.3s;
-        }
+      button.primary {
+        background: var(--accent);
+        color: var(--accent-text);
+        border: none;
+      }
+      button.primary:hover:not(:disabled) {
+        background: var(--accent-hover);
+        transform: translateY(-1px);
+      }
 
-        .dot.connected {
-            background: var(--success);
-        }
+      button.ghost:hover:not(:disabled) {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: var(--border-strong);
+      }
 
-        .controls {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 8px;
-        }
+      [data-theme="light"] button.ghost:hover:not(:disabled) {
+        background: rgba(15, 23, 42, 0.06);
+      }
 
-        input,
-        select,
-        button {
-            font-family: inherit;
-            font-size: 0.88rem;
-            border-radius: 10px;
-            border: 1px solid var(--border);
-            background: var(--panel-2);
-            color: var(--text);
-            padding: 8px 11px;
-            transition: all 0.18s ease;
-        }
+      button.icon-btn {
+        padding: 6px 10px;
+        font-size: 0.82rem;
+        background: var(--panel-2);
+      }
 
-        input:focus,
-        select:focus {
-            outline: none;
-            border-color: var(--accent);
-            box-shadow: 0 0 0 3px rgba(124, 156, 255, 0.2);
-        }
+      button.danger-ghost {
+        background: transparent;
+        border: 1px solid rgba(248, 113, 113, 0.35);
+        color: var(--danger);
+        padding: 3px 8px;
+        font-size: 0.72rem;
+        border-radius: 999px;
+      }
+      button.danger-ghost:hover:not(:disabled) {
+        background: rgba(248, 113, 113, 0.16);
+      }
 
-        button {
-            cursor: pointer;
-            font-weight: 600;
-        }
+      button.host-ghost {
+        background: transparent;
+        border: 1px solid rgba(124, 156, 255, 0.38);
+        color: var(--accent);
+        padding: 3px 8px;
+        font-size: 0.72rem;
+        border-radius: 999px;
+      }
+      button.host-ghost:hover:not(:disabled) {
+        background: rgba(124, 156, 255, 0.16);
+      }
 
-        button:disabled {
-            opacity: 0.45;
-            cursor: not-allowed;
-        }
+      button.logout-btn {
+        background: transparent;
+        border: 1px solid rgba(248, 113, 113, 0.35);
+        color: var(--danger);
+      }
+      button.logout-btn:hover:not(:disabled) {
+        background: rgba(248, 113, 113, 0.14);
+      }
 
-        button.primary {
-            background: var(--accent);
-            color: var(--accent-text);
-            border: none;
-        }
+      main {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 0.96fr 1.56fr 0.96fr;
+        gap: 18px;
+        padding: 20px 22px;
+        max-width: 1520px;
+        width: 100%;
+        margin: 0 auto;
+      }
 
-        button.primary:hover:not(:disabled) {
-            background: var(--accent-hover);
-            transform: translateY(-1px);
-        }
-
-        button.ghost:hover:not(:disabled) {
-            background: rgba(255, 255, 255, 0.08);
-            border-color: var(--border-strong);
-        }
-
-        [data-theme="light"] button.ghost:hover:not(:disabled) {
-            background: rgba(15, 23, 42, 0.06);
-        }
-
-        button.icon-btn {
-            padding: 6px 10px;
-            font-size: 0.82rem;
-            background: var(--panel-2);
-        }
-
-        button.danger-ghost {
-            background: transparent;
-            border: 1px solid rgba(248, 113, 113, 0.35);
-            color: var(--danger);
-            padding: 3px 8px;
-            font-size: 0.72rem;
-            border-radius: 999px;
-        }
-
-        button.danger-ghost:hover:not(:disabled) {
-            background: rgba(248, 113, 113, 0.16);
-        }
-
-        button.host-ghost {
-            background: transparent;
-            border: 1px solid rgba(124, 156, 255, 0.38);
-            color: var(--accent);
-            padding: 3px 8px;
-            font-size: 0.72rem;
-            border-radius: 999px;
-        }
-
-        button.host-ghost:hover:not(:disabled) {
-            background: rgba(124, 156, 255, 0.16);
-        }
-
-        button.logout-btn {
-            background: transparent;
-            border: 1px solid rgba(248, 113, 113, 0.35);
-            color: var(--danger);
-        }
-
-        button.logout-btn:hover:not(:disabled) {
-            background: rgba(248, 113, 113, 0.14);
-        }
-
+      @media (max-width: 1080px) {
         main {
-            flex: 1;
-            display: grid;
-            grid-template-columns: 0.96fr 1.56fr 0.96fr;
-            gap: 18px;
-            padding: 20px 22px;
-            max-width: 1520px;
-            width: 100%;
-            margin: 0 auto;
+          grid-template-columns: 1fr;
         }
+      }
 
-        @media (max-width: 1080px) {
-            main {
-                grid-template-columns: 1fr;
-            }
-        }
+      .card {
+        background: var(--panel);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        padding: 18px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        min-height: 460px;
+        box-shadow: var(--shadow);
+      }
 
-        .card {
-            background: var(--panel);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 18px;
-            display: flex;
-            flex-direction: column;
-            gap: 14px;
-            min-height: 460px;
-            box-shadow: var(--shadow);
-        }
+      .card h2 {
+        font-size: 0.98rem;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
 
-        .card h2 {
-            font-size: 0.98rem;
-            font-weight: 600;
-            letter-spacing: -0.01em;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
+      .room-badges {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
 
-        .room-badges {
-            display: flex;
-            gap: 6px;
-            align-items: center;
-            flex-wrap: wrap;
-        }
+      .timer-ring-wrap {
+        position: relative;
+        width: 210px;
+        height: 210px;
+        margin: 4px auto 2px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
 
-        .timer-ring-wrap {
-            position: relative;
-            width: 210px;
-            height: 210px;
-            margin: 4px auto 2px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+      .timer-ring {
+        position: absolute;
+        inset: 0;
+        transform: rotate(-90deg);
+      }
 
-        .timer-ring {
-            position: absolute;
-            inset: 0;
-            transform: rotate(-90deg);
-        }
+      .ring-bg {
+        fill: none;
+        stroke: var(--border-strong);
+        stroke-width: 8;
+      }
 
-        .ring-bg {
-            fill: none;
-            stroke: var(--border-strong);
-            stroke-width: 8;
-        }
+      .ring-progress {
+        fill: none;
+        stroke: var(--study-color);
+        stroke-width: 8;
+        stroke-linecap: round;
+        transition:
+          stroke-dashoffset 0.5s linear,
+          stroke 0.3s ease;
+      }
 
-        .ring-progress {
-            fill: none;
-            stroke: var(--study-color);
-            stroke-width: 8;
-            stroke-linecap: round;
-            transition: stroke-dashoffset 0.5s linear, stroke 0.3s ease;
-        }
+      .ring-center {
+        text-align: center;
+        z-index: 1;
+      }
 
-        .ring-center {
-            text-align: center;
-            z-index: 1;
-        }
+      .timer-display {
+        font-family: "JetBrains Mono", monospace;
+        font-size: 2.65rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        font-variant-numeric: tabular-nums;
+        line-height: 1.1;
+      }
 
-        .timer-display {
-            font-family: "JetBrains Mono", monospace;
-            font-size: 2.65rem;
-            font-weight: 700;
-            letter-spacing: -0.02em;
-            font-variant-numeric: tabular-nums;
-            line-height: 1.1;
-        }
+      .timer-mode {
+        color: var(--muted);
+        font-size: 0.78rem;
+        font-weight: 500;
+        margin-top: 4px;
+      }
 
-        .timer-mode {
-            color: var(--muted);
-            font-size: 0.78rem;
-            font-weight: 500;
-            margin-top: 4px;
-        }
+      .timer-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
 
-        .timer-buttons {
-            display: flex;
-            justify-content: center;
-            gap: 8px;
-            flex-wrap: wrap;
-        }
+      .host-lock-note {
+        text-align: center;
+        font-size: 0.78rem;
+        color: var(--muted);
+        padding: 6px 10px;
+        border-radius: 10px;
+        background: var(--panel-2);
+        border: 1px dashed var(--border-strong);
+      }
 
-        .host-lock-note {
-            text-align: center;
-            font-size: 0.78rem;
-            color: var(--muted);
-            padding: 6px 10px;
-            border-radius: 10px;
-            background: var(--panel-2);
-            border: 1px dashed var(--border-strong);
-        }
+      .preset-group {
+        background: var(--panel-2);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 10px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
 
-        .preset-group {
-            background: var(--panel-2);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 10px;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
+      .preset-group-label {
+        font-size: 0.72rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: var(--muted);
+      }
 
-        .preset-group-label {
-            font-size: 0.72rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 0.06em;
-            color: var(--muted);
-        }
+      .preset-row {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .preset-row button {
+        flex: 1;
+        padding: 7px 8px;
+        font-size: 0.8rem;
+        background: var(--panel);
+      }
 
-        .preset-row {
-            display: flex;
-            gap: 6px;
-            flex-wrap: wrap;
-        }
+      .custom-timer-form {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
 
-        .preset-row button {
-            flex: 1;
-            padding: 7px 8px;
-            font-size: 0.8rem;
-            background: var(--panel);
-        }
+      .custom-timer-row {
+        display: flex;
+        gap: 6px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
 
-        .custom-timer-form {
-            display: flex;
-            gap: 6px;
-            align-items: center;
-            flex-wrap: wrap;
-        }
+      .custom-timer-row input[type="number"] {
+        width: 72px;
+        background: var(--panel);
+        padding: 7px 8px;
+      }
 
-        .custom-timer-form input[type="number"] {
-            width: 72px;
-            background: var(--panel);
-            padding: 7px 8px;
-        }
+      .custom-timer-row select {
+        flex: 1;
+        min-width: 96px;
+        background: var(--panel);
+        padding: 7px 8px;
+      }
 
-        .custom-timer-form select {
-            flex: 1;
-            min-width: 96px;
-            background: var(--panel);
-            padding: 7px 8px;
-        }
+      .custom-timer-row button {
+        padding: 7px 12px;
+        font-size: 0.82rem;
+      }
 
-        .custom-timer-form button {
-            padding: 7px 12px;
-            font-size: 0.82rem;
-        }
+      .custom-sub-toggle {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px;
+      }
 
-        .presence-list {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            margin-top: auto;
-            padding-top: 12px;
-            border-top: 1px solid var(--border);
-        }
+      .custom-sub-toggle button {
+        background: var(--panel);
+        border: 1px solid var(--border);
+        color: var(--muted);
+        padding: 6px 8px;
+        font-size: 0.8rem;
+      }
 
-        .presence-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 8px;
-            flex-wrap: wrap;
-            background: var(--panel-2);
-            padding: 8px 11px;
-            border-radius: 10px;
-            font-size: 0.86rem;
-            border: 1px solid var(--border);
-            animation: fadeSlideIn 0.2s ease;
-        }
+      .custom-sub-toggle button.active {
+        background: rgba(124, 156, 255, 0.18);
+        border-color: var(--accent);
+        color: var(--text);
+      }
 
-        .presence-name {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            min-width: 0;
-        }
+      .presence-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: auto;
+        padding-top: 12px;
+        border-top: 1px solid var(--border);
+      }
 
-        .presence-dot {
-            width: 7px;
-            height: 7px;
-            border-radius: 50%;
-            background: var(--muted);
-            flex-shrink: 0;
-        }
+      .presence-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 8px;
+        flex-wrap: wrap;
+        background: var(--panel-2);
+        padding: 8px 11px;
+        border-radius: 10px;
+        font-size: 0.86rem;
+        border: 1px solid var(--border);
+        animation: fadeSlideIn 0.2s ease;
+      }
 
-        .presence-dot.focusing {
-            background: var(--success);
-            animation: pulseDot 2s infinite;
-        }
+      .presence-name {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        min-width: 0;
+      }
 
-        .presence-dot.break {
-            background: var(--warn);
-        }
+      .presence-dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--muted);
+        flex-shrink: 0;
+      }
+      .presence-dot.focusing {
+        background: var(--success);
+        animation: pulseDot 2s infinite;
+      }
+      .presence-dot.break {
+        background: var(--warn);
+      }
 
-        .presence-actions {
-            display: flex;
-            align-items: center;
-            gap: 5px;
-            flex-wrap: wrap;
-        }
+      .presence-actions {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        flex-wrap: wrap;
+      }
 
-        .badge {
-            font-size: 0.7rem;
-            font-weight: 600;
-            padding: 2px 8px;
-            border-radius: 999px;
-            background: var(--border);
-            color: var(--muted);
-            white-space: nowrap;
-            max-width: 140px;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
+      .badge {
+        font-size: 0.7rem;
+        font-weight: 600;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: var(--border);
+        color: var(--muted);
+        white-space: nowrap;
+        max-width: 140px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
 
-        .badge.focusing {
-            background: rgba(74, 222, 128, 0.16);
-            color: var(--success);
-        }
+      .badge.focusing {
+        background: rgba(74, 222, 128, 0.16);
+        color: var(--success);
+      }
+      .badge.break {
+        background: rgba(251, 191, 36, 0.16);
+        color: var(--warn);
+      }
+      .badge.private {
+        background: rgba(248, 113, 113, 0.16);
+        color: var(--danger);
+      }
+      .badge.public {
+        background: rgba(74, 222, 128, 0.15);
+        color: var(--success);
+      }
+      .badge.host {
+        background: rgba(124, 156, 255, 0.2);
+        color: var(--accent);
+      }
 
-        .badge.break {
-            background: rgba(251, 191, 36, 0.16);
-            color: var(--warn);
-        }
-
-        .badge.private {
-            background: rgba(248, 113, 113, 0.16);
-            color: var(--danger);
-        }
-
-        .badge.public {
-            background: rgba(74, 222, 128, 0.15);
-            color: var(--success);
-        }
-
-        .badge.host {
-            background: rgba(124, 156, 255, 0.2);
-            color: var(--accent);
-        }
-
+      .goals-split {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+      @media (max-width: 720px) {
         .goals-split {
-            flex: 1;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
+          grid-template-columns: 1fr;
         }
+      }
 
-        @media (max-width: 720px) {
-            .goals-split {
-                grid-template-columns: 1fr;
-            }
-        }
+      .goal-pane {
+        background: var(--panel-2);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 13px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        min-height: 320px;
+      }
 
-        .goal-pane {
-            background: var(--panel-2);
-            border: 1px solid var(--border);
-            border-radius: 12px;
-            padding: 13px;
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            min-height: 320px;
-        }
+      .pane-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 0.9rem;
+        font-weight: 600;
+        gap: 6px;
+      }
 
-        .pane-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-size: 0.9rem;
-            font-weight: 600;
-            gap: 6px;
-        }
+      .progress-bar {
+        height: 6px;
+        background: var(--panel);
+        border-radius: 999px;
+        overflow: hidden;
+      }
 
-        .progress-bar {
-            height: 6px;
-            background: var(--panel);
-            border-radius: 999px;
-            overflow: hidden;
-        }
+      .progress-fill {
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--accent), var(--success));
+        transition: width 0.35s ease;
+      }
 
-        .progress-fill {
-            height: 100%;
-            width: 0%;
-            background: linear-gradient(90deg, var(--accent), var(--success));
-            transition: width 0.35s ease;
-        }
+      .task-form {
+        display: flex;
+        gap: 6px;
+      }
+      .task-form input[type="text"] {
+        flex: 1;
+        min-width: 0;
+        background: var(--panel);
+      }
+      .task-form select {
+        background: var(--panel);
+        padding: 8px 6px;
+      }
 
-        .task-form {
-            display: flex;
-            gap: 6px;
-        }
+      .task-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        overflow-y: auto;
+        max-height: 330px;
+      }
 
-        .task-form input[type="text"] {
-            flex: 1;
-            min-width: 0;
-            background: var(--panel);
-        }
+      .task-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--panel);
+        border: 1px solid var(--border);
+        padding: 9px 10px;
+        border-radius: 10px;
+        font-size: 0.87rem;
+        animation: fadeSlideIn 0.2s ease;
+      }
 
-        .task-form select {
-            background: var(--panel);
-            padding: 8px 6px;
-        }
+      .task-item.done span.text {
+        text-decoration: line-through;
+        color: var(--muted);
+      }
+      .task-item span.text {
+        flex: 1;
+        word-break: break-word;
+        overflow-wrap: anywhere;
+      }
+      .task-item input[type="checkbox"]:disabled {
+        cursor: not-allowed;
+        opacity: 0.7;
+      }
 
-        .task-list {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            overflow-y: auto;
-            max-height: 330px;
-        }
+      .prio-low {
+        background: rgba(154, 163, 178, 0.18);
+        color: var(--muted);
+      }
+      .prio-med {
+        background: rgba(251, 191, 36, 0.18);
+        color: var(--warn);
+      }
+      .prio-high {
+        background: rgba(248, 113, 113, 0.18);
+        color: var(--danger);
+      }
 
-        .task-item {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            background: var(--panel);
-            border: 1px solid var(--border);
-            padding: 9px 10px;
-            border-radius: 10px;
-            font-size: 0.87rem;
-            animation: fadeSlideIn 0.2s ease;
-        }
+      .delete-btn {
+        background: transparent;
+        border: none;
+        color: var(--muted);
+        padding: 2px 6px;
+        font-size: 1rem;
+      }
+      .delete-btn:hover {
+        color: var(--danger);
+      }
 
-        .task-item.done span.text {
-            text-decoration: line-through;
-            color: var(--muted);
-        }
+      .clear-done-btn {
+        align-self: flex-end;
+        padding: 4px 9px;
+        font-size: 0.74rem;
+        background: transparent;
+        color: var(--muted);
+        border: 1px solid var(--border);
+      }
+      .clear-done-btn:hover {
+        color: var(--text);
+        border-color: var(--border-strong);
+      }
 
-        .task-item span.text {
-            flex: 1;
-            word-break: break-word;
-            overflow-wrap: anywhere;
-        }
+      .empty-state {
+        color: var(--muted);
+        font-size: 0.84rem;
+        text-align: center;
+        padding: 22px 8px;
+      }
 
-        .task-item input[type="checkbox"]:disabled {
-            cursor: not-allowed;
-            opacity: 0.7;
-        }
+      .chat-box {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        overflow-y: auto;
+        max-height: 360px;
+        padding-right: 4px;
+      }
 
-        .prio-low {
-            background: rgba(154, 163, 178, 0.18);
-            color: var(--muted);
-        }
+      .msg {
+        background: var(--panel-2);
+        border: 1px solid var(--border);
+        padding: 9px 11px;
+        border-radius: 12px;
+        font-size: 0.88rem;
+        line-height: 1.4;
+        word-break: break-word;
+        overflow-wrap: anywhere;
+        animation: fadeSlideIn 0.2s ease;
+      }
 
-        .prio-med {
-            background: rgba(251, 191, 36, 0.18);
-            color: var(--warn);
-        }
+      .msg.mine {
+        background: rgba(124, 156, 255, 0.16);
+        border-color: rgba(124, 156, 255, 0.3);
+      }
 
-        .prio-high {
-            background: rgba(248, 113, 113, 0.18);
-            color: var(--danger);
-        }
+      .msg-meta {
+        font-size: 0.72rem;
+        color: var(--muted);
+        margin-bottom: 3px;
+        display: flex;
+        justify-content: space-between;
+      }
 
-        .delete-btn {
-            background: transparent;
-            border: none;
-            color: var(--muted);
-            padding: 2px 6px;
-            font-size: 1rem;
-        }
+      .typing-indicator {
+        font-size: 0.76rem;
+        color: var(--muted);
+        min-height: 1.1em;
+        font-style: italic;
+        padding-left: 2px;
+      }
 
-        .delete-btn:hover {
-            color: var(--danger);
-        }
+      .chat-form {
+        display: flex;
+        gap: 8px;
+      }
+      .chat-form input {
+        flex: 1;
+      }
 
-        .clear-done-btn {
-            align-self: flex-end;
-            padding: 4px 9px;
-            font-size: 0.74rem;
-            background: transparent;
-            color: var(--muted);
-            border: 1px solid var(--border);
-        }
+      .reactions {
+        display: flex;
+        gap: 5px;
+      }
+      .reactions button {
+        padding: 4px 8px;
+        font-size: 0.95rem;
+        background: var(--panel-2);
+        border-radius: 8px;
+      }
+      .reactions button:hover {
+        transform: scale(1.12);
+      }
 
-        .clear-done-btn:hover {
-            color: var(--text);
-            border-color: var(--border-strong);
-        }
-
-        .empty-state {
-            color: var(--muted);
-            font-size: 0.84rem;
-            text-align: center;
-            padding: 22px 8px;
-        }
-
-        .chat-box {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            overflow-y: auto;
-            max-height: 360px;
-            padding-right: 4px;
-        }
-
-        .msg {
-            background: var(--panel-2);
-            border: 1px solid var(--border);
-            padding: 9px 11px;
-            border-radius: 12px;
-            font-size: 0.88rem;
-            line-height: 1.4;
-            word-break: break-word;
-            overflow-wrap: anywhere;
-            animation: fadeSlideIn 0.2s ease;
-        }
-
-        .msg.mine {
-            background: rgba(124, 156, 255, 0.16);
-            border-color: rgba(124, 156, 255, 0.3);
-        }
-
-        .msg-meta {
-            font-size: 0.72rem;
-            color: var(--muted);
-            margin-bottom: 3px;
-            display: flex;
-            justify-content: space-between;
-        }
-
-        .typing-indicator {
-            font-size: 0.76rem;
-            color: var(--muted);
-            min-height: 1.1em;
-            font-style: italic;
-            padding-left: 2px;
-        }
-
-        .chat-form {
-            display: flex;
-            gap: 8px;
-        }
-
-        .chat-form input {
-            flex: 1;
-        }
-
-        .reactions {
-            display: flex;
-            gap: 5px;
-        }
-
-        .reactions button {
-            padding: 4px 8px;
-            font-size: 0.95rem;
-            background: var(--panel-2);
-            border-radius: 8px;
-        }
-
-        .reactions button:hover {
-            transform: scale(1.12);
-        }
-
-        .hidden {
-            display: none !important;
-        }
+      .hidden {
+        display: none !important;
+      }
     </style>
-</head>
-
-<body>
+  </head>
+  <body>
     <div class="ambient-bg"></div>
     <div id="reactionLayer" class="reaction-layer"></div>
 
     <!-- Join / Host First-Entry Modal -->
     <div id="nameModal" class="modal-overlay">
-        <form id="nameModalForm" class="modal-card">
-            <h2>Welcome to StudyRoom</h2>
-            <p id="modalRoomLabel">Enter your name to join room</p>
+      <form id="nameModalForm" class="modal-card">
+        <h2>Welcome to StudyRoom</h2>
+        <p id="modalRoomLabel">Enter your name to join room</p>
 
-            <div class="field-group">
-                <label for="modalNameInput">Your Name</label>
-                <input id="modalNameInput" type="text" placeholder="e.g. Zeyad" maxlength="20" required autofocus />
-            </div>
+        <div class="field-group">
+          <label for="modalNameInput">Your Name</label>
+          <input
+            id="modalNameInput"
+            type="text"
+            placeholder="e.g. Zeyad"
+            maxlength="20"
+            required
+            autofocus />
+        </div>
 
-            <div id="modalHostPrivacyGroup" class="field-group hidden">
-                <label>Room Privacy (You're the Host)</label>
-                <div class="visibility-toggle">
-                    <button type="button" id="joinVisPublicBtn" class="active">Public</button>
-                    <button type="button" id="joinVisPrivateBtn">🔒 Private</button>
-                </div>
-            </div>
+        <div id="modalHostPrivacyGroup" class="field-group hidden">
+          <label>Room Privacy (You're the Host)</label>
+          <div class="visibility-toggle">
+            <button type="button" id="joinVisPublicBtn" class="active">
+              Public
+            </button>
+            <button type="button" id="joinVisPrivateBtn">🔒 Private</button>
+          </div>
+        </div>
 
-            <div id="modalPasswordGroup" class="field-group hidden">
-                <label id="modalPasswordLabel" for="modalPasswordInput">Room Password</label>
-                <input id="modalPasswordInput" type="password" placeholder="Enter session password" />
-            </div>
+        <div id="modalPasswordGroup" class="field-group hidden">
+          <label id="modalPasswordLabel" for="modalPasswordInput"
+            >Room Password</label
+          >
+          <input
+            id="modalPasswordInput"
+            type="password"
+            placeholder="Enter session password" />
+        </div>
 
-            <div id="modalError" class="modal-error"></div>
-            <button type="submit" id="modalSubmitBtn" class="primary">Enter Room</button>
-        </form>
+        <div id="modalError" class="modal-error"></div>
+        <button type="submit" id="modalSubmitBtn" class="primary">
+          Enter Room
+        </button>
+      </form>
     </div>
 
     <!-- Create New Session Modal -->
     <div id="createSessionModal" class="modal-overlay hidden">
-        <form id="createSessionForm" class="modal-card">
-            <h2>Create New Session</h2>
-            <p>Start a fresh room and choose who can join.</p>
+      <form id="createSessionForm" class="modal-card">
+        <h2>Create New Session</h2>
+        <p>Start a fresh room and choose who can join.</p>
 
-            <div class="field-group">
-                <label for="newRoomCodeInput">Room Code</label>
-                <input id="newRoomCodeInput" type="text" maxlength="20" required />
-            </div>
+        <div class="field-group">
+          <label for="newRoomCodeInput">Room Code</label>
+          <input id="newRoomCodeInput" type="text" maxlength="20" required />
+        </div>
 
-            <div class="field-group">
-                <label>Session Privacy</label>
-                <div class="visibility-toggle">
-                    <button type="button" id="visPublicBtn" class="active">Public</button>
-                    <button type="button" id="visPrivateBtn">🔒 Private</button>
-                </div>
-            </div>
+        <div class="field-group">
+          <label>Session Privacy</label>
+          <div class="visibility-toggle">
+            <button type="button" id="visPublicBtn" class="active">
+              Public
+            </button>
+            <button type="button" id="visPrivateBtn">🔒 Private</button>
+          </div>
+        </div>
 
-            <div id="newRoomPasswordGroup" class="field-group hidden">
-                <label for="newRoomPasswordInput">Set Password</label>
-                <input id="newRoomPasswordInput" type="password" placeholder="Required for private rooms" />
-            </div>
+        <div id="newRoomPasswordGroup" class="field-group hidden">
+          <label for="newRoomPasswordInput">Set Password</label>
+          <input
+            id="newRoomPasswordInput"
+            type="password"
+            placeholder="Required for private rooms" />
+        </div>
 
-            <div id="createModalError" class="modal-error"></div>
-            <div class="modal-actions">
-                <button type="button" id="cancelCreateBtn" class="ghost">Cancel</button>
-                <button type="submit" id="createSubmitBtn" class="primary">Create Session</button>
-            </div>
-        </form>
+        <div id="createModalError" class="modal-error"></div>
+        <div class="modal-actions">
+          <button type="button" id="cancelCreateBtn" class="ghost">
+            Cancel
+          </button>
+          <button type="submit" id="createSubmitBtn" class="primary">
+            Create Session
+          </button>
+        </div>
+      </form>
     </div>
 
     <!-- Kicked Notice Modal -->
     <div id="kickedModal" class="modal-overlay hidden">
-        <div class="modal-card">
-            <h2>Removed from Session</h2>
-            <p>You were removed from this study room by the host.</p>
-            <button type="button" id="kickedNewRoomBtn" class="primary">Start a New Room</button>
-        </div>
+      <div class="modal-card">
+        <h2>Removed from Session</h2>
+        <p>You were removed from this study room by the host.</p>
+        <button type="button" id="kickedNewRoomBtn" class="primary">
+          Start a New Room
+        </button>
+      </div>
     </div>
 
     <header>
-        <div class="brand">
-            <span id="statusDot" class="dot" title="Database connection"></span>
-            StudyRoom
-        </div>
-        <div class="controls">
-            <span id="currentUserBadge" class="badge" style="font-size:0.82rem; padding:6px 10px;">—</span>
-            <select id="statusSelect" title="Your status">
-                <option value="focusing">Focusing</option>
-                <option value="break">On Break</option>
-                <option value="idle">Idle</option>
-            </select>
-            <button type="button" id="themeBtn" class="icon-btn ghost" title="Switch theme">🌙 Glass</button>
-            <button type="button" id="newRoomBtn" class="ghost">New Session</button>
-            <button type="button" id="copyBtn" class="primary">Copy Invite</button>
-            <button type="button" id="logoutBtn" class="logout-btn" title="Leave this session">Log Out</button>
-        </div>
+      <div class="brand">
+        <span id="statusDot" class="dot" title="Database connection"></span>
+        StudyRoom
+      </div>
+      <div class="controls">
+        <span
+          id="currentUserBadge"
+          class="badge"
+          style="font-size: 0.82rem; padding: 6px 10px"
+          >—</span
+        >
+        <select id="statusSelect" title="Your status">
+          <option value="focusing">Focusing</option>
+          <option value="break">On Break</option>
+          <option value="idle">Idle</option>
+        </select>
+        <button
+          type="button"
+          id="themeBtn"
+          class="icon-btn ghost"
+          title="Switch theme">
+          🌙 Glass
+        </button>
+        <button type="button" id="newRoomBtn" class="ghost">New Session</button>
+        <button type="button" id="copyBtn" class="primary">Copy Invite</button>
+        <button
+          type="button"
+          id="logoutBtn"
+          class="logout-btn"
+          title="Leave this session">
+          Log Out
+        </button>
+      </div>
     </header>
 
     <main>
-        <!-- Timer & Presence -->
-        <section class="card">
-            <h2>
-                Shared Timer
-                <span class="room-badges">
-                    <button type="button" id="chimeToggleBtn" class="icon-btn ghost"
-                        title="Toggle end-of-timer chime">🔔 Sound On</button>
-                    <span id="roomVisibilityBadge" class="badge public">Public</span>
-                    <span id="roomBadge" class="badge">ROOM</span>
-                </span>
-            </h2>
+      <!-- Timer & Presence -->
+      <section class="card">
+        <h2>
+          Shared Timer
+          <span class="room-badges">
+            <span id="roomVisibilityBadge" class="badge public">Public</span>
+            <span id="roomBadge" class="badge">ROOM</span>
+          </span>
+        </h2>
 
-            <div class="timer-ring-wrap">
-                <svg class="timer-ring" viewBox="0 0 220 220">
-                    <circle class="ring-bg" cx="110" cy="110" r="98" />
-                    <circle id="ringProgress" class="ring-progress" cx="110" cy="110" r="98" stroke-dasharray="615.75"
-                        stroke-dashoffset="0" />
-                </svg>
-                <div class="ring-center">
-                    <div id="timerDisplay" class="timer-display">25:00</div>
-                    <div id="timerMode" class="timer-mode">Studying · Focus</div>
-                </div>
+        <div class="timer-ring-wrap">
+          <svg class="timer-ring" viewBox="0 0 220 220">
+            <circle class="ring-bg" cx="110" cy="110" r="98" />
+            <circle
+              id="ringProgress"
+              class="ring-progress"
+              cx="110"
+              cy="110"
+              r="98"
+              stroke-dasharray="615.75"
+              stroke-dashoffset="0" />
+          </svg>
+          <div class="ring-center">
+            <div id="timerDisplay" class="timer-display">25:00</div>
+            <div id="timerMode" class="timer-mode">Studying · Focus</div>
+          </div>
+        </div>
+
+        <div
+          id="hostTimerControls"
+          style="display: flex; flex-direction: column; gap: 10px">
+          <div class="timer-buttons">
+            <button type="button" id="startPauseBtn" class="primary">
+              Start
+            </button>
+            <button type="button" id="resetBtn" class="ghost">Reset</button>
+          </div>
+
+          <div class="preset-group">
+            <div class="preset-group-label">Studying</div>
+            <div class="preset-row">
+              <button
+                type="button"
+                class="ghost preset-btn"
+                data-mins="25"
+                data-label="Studying · Focus">
+                Focus (25m)
+              </button>
+              <button
+                type="button"
+                class="ghost preset-btn"
+                data-mins="50"
+                data-label="Studying · Deep">
+                Deep (50m)
+              </button>
             </div>
+          </div>
 
-            <div id="hostTimerControls" style="display:flex; flex-direction:column; gap:10px;">
-                <div class="timer-buttons">
-                    <button type="button" id="startPauseBtn" class="primary">Start</button>
-                    <button type="button" id="resetBtn" class="ghost">Reset</button>
-                </div>
-
-                <div class="preset-group">
-                    <div class="preset-group-label">Studying</div>
-                    <div class="preset-row">
-                        <button type="button" class="ghost preset-btn" data-mins="25"
-                            data-label="Studying · Focus">Focus (25m)</button>
-                        <button type="button" class="ghost preset-btn" data-mins="50" data-label="Studying · Deep">Deep
-                            (50m)</button>
-                    </div>
-                </div>
-
-                <div class="preset-group">
-                    <div class="preset-group-label">Break</div>
-                    <div class="preset-row">
-                        <button type="button" class="ghost preset-btn" data-mins="5" data-label="Break · Short">Short
-                            (5m)</button>
-                        <button type="button" class="ghost preset-btn" data-mins="15" data-label="Break · Long">Long
-                            (15m)</button>
-                    </div>
-                </div>
-
-                <div class="preset-group">
-                    <div class="preset-group-label">Custom</div>
-                    <form id="customTimerForm" class="custom-timer-form">
-                        <input id="customMinsInput" type="number" min="1" max="240" step="1" value="35"
-                            placeholder="Min" required />
-                        <select id="customModeSelect">
-                            <option value="Studying · Custom">Studying</option>
-                            <option value="Break · Custom">Break</option>
-                        </select>
-                        <button type="submit" class="primary">Set</button>
-                    </form>
-                </div>
+          <div class="preset-group">
+            <div class="preset-group-label">Break</div>
+            <div class="preset-row">
+              <button
+                type="button"
+                class="ghost preset-btn"
+                data-mins="5"
+                data-label="Break · Short">
+                Short (5m)
+              </button>
+              <button
+                type="button"
+                class="ghost preset-btn"
+                data-mins="15"
+                data-label="Break · Long">
+                Long (15m)
+              </button>
             </div>
+          </div>
 
-            <div id="guestTimerNote" class="host-lock-note hidden">
-                🔒 Only the session host can change or control the timer.
-            </div>
-
-            <div class="presence-list">
-                <strong style="font-size:0.8rem; color:var(--muted);">In this room</strong>
-                <div id="presenceContainer"></div>
-            </div>
-        </section>
-
-        <!-- Split Goals -->
-        <section class="card">
-            <h2>
-                Session Goals
-                <span class="badge">Only you can edit yours</span>
-            </h2>
-
-            <div class="goals-split">
-                <div class="goal-pane">
-                    <div class="pane-header">
-                        <span id="myGoalsTitle">My Goals</span>
-                        <span id="myStats" class="badge">0 / 0</span>
-                    </div>
-                    <div class="progress-bar">
-                        <div id="myProgress" class="progress-fill"></div>
-                    </div>
-                    <form id="myTaskForm" class="task-form">
-                        <input id="myTaskInput" type="text" placeholder="Add your goal..." required />
-                        <select id="myTaskPriority" title="Priority">
-                            <option value="low">Low</option>
-                            <option value="med" selected>Med</option>
-                            <option value="high">High</option>
-                        </select>
-                        <button type="submit" class="primary">+</button>
-                    </form>
-                    <div id="myTaskList" class="task-list"></div>
-                    <button type="button" id="clearDoneBtn" class="clear-done-btn hidden">Clear completed</button>
-                </div>
-
-                <div class="goal-pane">
-                    <div class="pane-header">
-                        <span id="partnerGoalsTitle">Partner's Goals</span>
-                        <span id="partnerStats" class="badge">0 / 0</span>
-                    </div>
-                    <div class="progress-bar">
-                        <div id="partnerProgress" class="progress-fill"></div>
-                    </div>
-                    <div id="partnerTaskList" class="task-list">
-                        <div class="empty-state">Waiting for your partner to join &amp; add goals...</div>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Chatbox -->
-        <section class="card">
-            <h2>
-                Room Chat
-                <div class="reactions">
-                    <button type="button" class="react-btn" data-emoji="🔥" title="On fire">🔥</button>
-                    <button type="button" class="react-btn" data-emoji="👏" title="Nice!">👏</button>
-                    <button type="button" class="react-btn" data-emoji="☕" title="Coffee break">☕</button>
-                    <button type="button" class="react-btn" data-emoji="💪" title="Keep going">💪</button>
-                </div>
-            </h2>
-
-            <div id="chatBox" class="chat-box"></div>
-            <div id="typingIndicator" class="typing-indicator"></div>
-
-            <form id="chatForm" class="chat-form">
-                <input id="chatInput" type="text" placeholder="Message your partner..." autocomplete="off" required />
-                <button type="submit" class="primary">Send</button>
+          <div class="preset-group">
+            <div class="preset-group-label">Custom</div>
+            <form id="customTimerForm" class="custom-timer-form">
+              <div class="custom-timer-row">
+                <input
+                  id="customMinsInput"
+                  type="number"
+                  min="1"
+                  max="240"
+                  step="1"
+                  value="35"
+                  placeholder="Min"
+                  required />
+                <select id="customModeSelect">
+                  <option value="Studying">Studying</option>
+                  <option value="Break">Break</option>
+                </select>
+                <button type="submit" class="primary">Set</button>
+              </div>
+              <!-- Studying sub-options -->
+              <div id="customStudySubToggle" class="custom-sub-toggle">
+                <button
+                  type="button"
+                  class="custom-sub-btn active"
+                  data-group="Studying"
+                  data-sub="Focus">
+                  Focus
+                </button>
+                <button
+                  type="button"
+                  class="custom-sub-btn"
+                  data-group="Studying"
+                  data-sub="Deep">
+                  Deep
+                </button>
+              </div>
+              <!-- Break sub-options -->
+              <div id="customBreakSubToggle" class="custom-sub-toggle hidden">
+                <button
+                  type="button"
+                  class="custom-sub-btn active"
+                  data-group="Break"
+                  data-sub="Short">
+                  Short
+                </button>
+                <button
+                  type="button"
+                  class="custom-sub-btn"
+                  data-group="Break"
+                  data-sub="Long">
+                  Long
+                </button>
+              </div>
             </form>
-        </section>
+          </div>
+        </div>
+
+        <div id="guestTimerNote" class="host-lock-note hidden">
+          🔒 Only the session host can change or control the timer.
+        </div>
+
+        <div class="presence-list">
+          <strong style="font-size: 0.8rem; color: var(--muted)"
+            >In this room</strong
+          >
+          <div id="presenceContainer"></div>
+        </div>
+      </section>
+
+      <!-- Split Goals -->
+      <section class="card">
+        <h2>
+          Session Goals
+          <span class="badge">Only you can edit yours</span>
+        </h2>
+
+        <div class="goals-split">
+          <div class="goal-pane">
+            <div class="pane-header">
+              <span id="myGoalsTitle">My Goals</span>
+              <span id="myStats" class="badge">0 / 0</span>
+            </div>
+            <div class="progress-bar">
+              <div id="myProgress" class="progress-fill"></div>
+            </div>
+            <form id="myTaskForm" class="task-form">
+              <input
+                id="myTaskInput"
+                type="text"
+                placeholder="Add your goal..."
+                required />
+              <select id="myTaskPriority" title="Priority">
+                <option value="low">Low</option>
+                <option value="med" selected>Med</option>
+                <option value="high">High</option>
+              </select>
+              <button type="submit" class="primary">+</button>
+            </form>
+            <div id="myTaskList" class="task-list"></div>
+            <button
+              type="button"
+              id="clearDoneBtn"
+              class="clear-done-btn hidden">
+              Clear completed
+            </button>
+          </div>
+
+          <div class="goal-pane">
+            <div class="pane-header">
+              <span id="partnerGoalsTitle">Partner's Goals</span>
+              <span id="partnerStats" class="badge">0 / 0</span>
+            </div>
+            <div class="progress-bar">
+              <div id="partnerProgress" class="progress-fill"></div>
+            </div>
+            <div id="partnerTaskList" class="task-list">
+              <div class="empty-state">
+                Waiting for your partner to join &amp; add goals...
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chatbox -->
+      <section class="card">
+        <h2>
+          Room Chat
+          <div class="reactions">
+            <button
+              type="button"
+              class="react-btn"
+              data-emoji="🔥"
+              title="On fire">
+              🔥
+            </button>
+            <button
+              type="button"
+              class="react-btn"
+              data-emoji="👏"
+              title="Nice!">
+              👏
+            </button>
+            <button
+              type="button"
+              class="react-btn"
+              data-emoji="☕"
+              title="Coffee break">
+              ☕
+            </button>
+            <button
+              type="button"
+              class="react-btn"
+              data-emoji="💪"
+              title="Keep going">
+              💪
+            </button>
+          </div>
+        </h2>
+
+        <div id="chatBox" class="chat-box"></div>
+        <div id="typingIndicator" class="typing-indicator"></div>
+
+        <form id="chatForm" class="chat-form">
+          <input
+            id="chatInput"
+            type="text"
+            placeholder="Message your partner..."
+            autocomplete="off"
+            required />
+          <button type="submit" class="primary">Send</button>
+        </form>
+      </section>
     </main>
 
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-        import {
-            getDatabase, ref, set, get, push, update, remove, onValue, onChildAdded, onDisconnect
-        } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+      import {
+        getDatabase,
+        ref,
+        set,
+        get,
+        push,
+        update,
+        remove,
+        onValue,
+        onChildAdded,
+        onDisconnect,
+      } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-        const firebaseConfig = {
-            apiKey: "AIzaSyDqnSxZWYLMFFfYoSkVKvhGJ4Vz4OL6Jpg",
-            authDomain: "studyroom-75a69.firebaseapp.com",
-            databaseURL: "https://studyroom-75a69-default-rtdb.firebaseio.com",
-            projectId: "studyroom-75a69",
-            storageBucket: "studyroom-75a69.firebasestorage.app",
-            messagingSenderId: "1018593343194",
-            appId: "1:1018593343194:web:dab89a04a0a3e686a997e3",
-            measurementId: "G-3XCQ8F0KFZ"
-        };
+      const firebaseConfig = {
+        apiKey: "AIzaSyDqnSxZWYLMFFfYoSkVKvhGJ4Vz4OL6Jpg",
+        authDomain: "studyroom-75a69.firebaseapp.com",
+        databaseURL: "https://studyroom-75a69-default-rtdb.firebaseio.com",
+        projectId: "studyroom-75a69",
+        storageBucket: "studyroom-75a69.firebasestorage.app",
+        messagingSenderId: "1018593343194",
+        appId: "1:1018593343194:web:dab89a04a0a3e686a997e3",
+        measurementId: "G-3XCQ8F0KFZ",
+      };
 
-        const app = initializeApp(firebaseConfig);
-        const db = getDatabase(app);
+      const app = initializeApp(firebaseConfig);
+      const db = getDatabase(app);
 
-        const RING_CIRCUMFERENCE = 2 * Math.PI * 98;
+      const RING_CIRCUMFERENCE = 2 * Math.PI * 98;
 
-        // Elements
-        const reactionLayer = document.getElementById("reactionLayer");
-        const nameModal = document.getElementById("nameModal");
-        const nameModalForm = document.getElementById("nameModalForm");
-        const modalNameInput = document.getElementById("modalNameInput");
-        const modalRoomLabel = document.getElementById("modalRoomLabel");
-        const modalHostPrivacyGroup = document.getElementById("modalHostPrivacyGroup");
-        const joinVisPublicBtn = document.getElementById("joinVisPublicBtn");
-        const joinVisPrivateBtn = document.getElementById("joinVisPrivateBtn");
-        const modalPasswordGroup = document.getElementById("modalPasswordGroup");
-        const modalPasswordLabel = document.getElementById("modalPasswordLabel");
-        const modalPasswordInput = document.getElementById("modalPasswordInput");
-        const modalError = document.getElementById("modalError");
-        const modalSubmitBtn = document.getElementById("modalSubmitBtn");
+      // Elements
+      const reactionLayer = document.getElementById("reactionLayer");
+      const nameModal = document.getElementById("nameModal");
+      const nameModalForm = document.getElementById("nameModalForm");
+      const modalNameInput = document.getElementById("modalNameInput");
+      const modalRoomLabel = document.getElementById("modalRoomLabel");
+      const modalHostPrivacyGroup = document.getElementById(
+        "modalHostPrivacyGroup",
+      );
+      const joinVisPublicBtn = document.getElementById("joinVisPublicBtn");
+      const joinVisPrivateBtn = document.getElementById("joinVisPrivateBtn");
+      const modalPasswordGroup = document.getElementById("modalPasswordGroup");
+      const modalPasswordLabel = document.getElementById("modalPasswordLabel");
+      const modalPasswordInput = document.getElementById("modalPasswordInput");
+      const modalError = document.getElementById("modalError");
+      const modalSubmitBtn = document.getElementById("modalSubmitBtn");
 
-        const createSessionModal = document.getElementById("createSessionModal");
-        const createSessionForm = document.getElementById("createSessionForm");
-        const newRoomCodeInput = document.getElementById("newRoomCodeInput");
-        const visPublicBtn = document.getElementById("visPublicBtn");
-        const visPrivateBtn = document.getElementById("visPrivateBtn");
-        const newRoomPasswordGroup = document.getElementById("newRoomPasswordGroup");
-        const newRoomPasswordInput = document.getElementById("newRoomPasswordInput");
-        const createModalError = document.getElementById("createModalError");
-        const cancelCreateBtn = document.getElementById("cancelCreateBtn");
-        const createSubmitBtn = document.getElementById("createSubmitBtn");
+      const createSessionModal = document.getElementById("createSessionModal");
+      const createSessionForm = document.getElementById("createSessionForm");
+      const newRoomCodeInput = document.getElementById("newRoomCodeInput");
+      const visPublicBtn = document.getElementById("visPublicBtn");
+      const visPrivateBtn = document.getElementById("visPrivateBtn");
+      const newRoomPasswordGroup = document.getElementById(
+        "newRoomPasswordGroup",
+      );
+      const newRoomPasswordInput = document.getElementById(
+        "newRoomPasswordInput",
+      );
+      const createModalError = document.getElementById("createModalError");
+      const cancelCreateBtn = document.getElementById("cancelCreateBtn");
+      const createSubmitBtn = document.getElementById("createSubmitBtn");
 
-        const kickedModal = document.getElementById("kickedModal");
-        const kickedNewRoomBtn = document.getElementById("kickedNewRoomBtn");
+      const kickedModal = document.getElementById("kickedModal");
+      const kickedNewRoomBtn = document.getElementById("kickedNewRoomBtn");
 
-        const statusDot = document.getElementById("statusDot");
-        const currentUserBadge = document.getElementById("currentUserBadge");
-        const statusSelect = document.getElementById("statusSelect");
-        const themeBtn = document.getElementById("themeBtn");
-        const newRoomBtn = document.getElementById("newRoomBtn");
-        const copyBtn = document.getElementById("copyBtn");
-        const logoutBtn = document.getElementById("logoutBtn");
-        const roomBadge = document.getElementById("roomBadge");
-        const roomVisibilityBadge = document.getElementById("roomVisibilityBadge");
+      const statusDot = document.getElementById("statusDot");
+      const currentUserBadge = document.getElementById("currentUserBadge");
+      const statusSelect = document.getElementById("statusSelect");
+      const themeBtn = document.getElementById("themeBtn");
+      const newRoomBtn = document.getElementById("newRoomBtn");
+      const copyBtn = document.getElementById("copyBtn");
+      const logoutBtn = document.getElementById("logoutBtn");
+      const roomBadge = document.getElementById("roomBadge");
+      const roomVisibilityBadge = document.getElementById(
+        "roomVisibilityBadge",
+      );
 
-        const chimeToggleBtn = document.getElementById("chimeToggleBtn");
-        const ringProgress = document.getElementById("ringProgress");
-        const timerDisplay = document.getElementById("timerDisplay");
-        const timerMode = document.getElementById("timerMode");
-        const hostTimerControls = document.getElementById("hostTimerControls");
-        const guestTimerNote = document.getElementById("guestTimerNote");
-        const startPauseBtn = document.getElementById("startPauseBtn");
-        const resetBtn = document.getElementById("resetBtn");
-        const customTimerForm = document.getElementById("customTimerForm");
-        const customMinsInput = document.getElementById("customMinsInput");
-        const customModeSelect = document.getElementById("customModeSelect");
+      const ringProgress = document.getElementById("ringProgress");
+      const timerDisplay = document.getElementById("timerDisplay");
+      const timerMode = document.getElementById("timerMode");
+      const hostTimerControls = document.getElementById("hostTimerControls");
+      const guestTimerNote = document.getElementById("guestTimerNote");
+      const startPauseBtn = document.getElementById("startPauseBtn");
+      const resetBtn = document.getElementById("resetBtn");
+      const customTimerForm = document.getElementById("customTimerForm");
+      const customMinsInput = document.getElementById("customMinsInput");
+      const customModeSelect = document.getElementById("customModeSelect");
+      const customStudySubToggle = document.getElementById(
+        "customStudySubToggle",
+      );
+      const customBreakSubToggle = document.getElementById(
+        "customBreakSubToggle",
+      );
 
-        const presenceContainer = document.getElementById("presenceContainer");
-        const myGoalsTitle = document.getElementById("myGoalsTitle");
-        const myStats = document.getElementById("myStats");
-        const myProgress = document.getElementById("myProgress");
-        const myTaskForm = document.getElementById("myTaskForm");
-        const myTaskInput = document.getElementById("myTaskInput");
-        const myTaskPriority = document.getElementById("myTaskPriority");
-        const myTaskList = document.getElementById("myTaskList");
-        const clearDoneBtn = document.getElementById("clearDoneBtn");
+      const presenceContainer = document.getElementById("presenceContainer");
+      const myGoalsTitle = document.getElementById("myGoalsTitle");
+      const myStats = document.getElementById("myStats");
+      const myProgress = document.getElementById("myProgress");
+      const myTaskForm = document.getElementById("myTaskForm");
+      const myTaskInput = document.getElementById("myTaskInput");
+      const myTaskPriority = document.getElementById("myTaskPriority");
+      const myTaskList = document.getElementById("myTaskList");
+      const clearDoneBtn = document.getElementById("clearDoneBtn");
 
-        const partnerGoalsTitle = document.getElementById("partnerGoalsTitle");
-        const partnerStats = document.getElementById("partnerStats");
-        const partnerProgress = document.getElementById("partnerProgress");
-        const partnerTaskList = document.getElementById("partnerTaskList");
+      const partnerGoalsTitle = document.getElementById("partnerGoalsTitle");
+      const partnerStats = document.getElementById("partnerStats");
+      const partnerProgress = document.getElementById("partnerProgress");
+      const partnerTaskList = document.getElementById("partnerTaskList");
 
-        const chatBox = document.getElementById("chatBox");
-        const typingIndicator = document.getElementById("typingIndicator");
-        const chatForm = document.getElementById("chatForm");
-        const chatInput = document.getElementById("chatInput");
+      const chatBox = document.getElementById("chatBox");
+      const typingIndicator = document.getElementById("typingIndicator");
+      const chatForm = document.getElementById("chatForm");
+      const chatInput = document.getElementById("chatInput");
 
-        const userId = sessionStorage.getItem("studyroom_uid") || ("u_" + Math.random().toString(36).slice(2, 9));
-        sessionStorage.setItem("studyroom_uid", userId);
+      const userId =
+        sessionStorage.getItem("studyroom_uid") ||
+        "u_" + Math.random().toString(36).slice(2, 9);
+      sessionStorage.setItem("studyroom_uid", userId);
 
-        const savedStatus = sessionStorage.getItem("studyroom_status");
-        if (savedStatus && ["focusing", "break", "idle"].includes(savedStatus)) {
-            statusSelect.value = savedStatus;
-        }
+      const savedStatus = sessionStorage.getItem("studyroom_status");
+      if (savedStatus && ["focusing", "break", "idle"].includes(savedStatus)) {
+        statusSelect.value = savedStatus;
+      }
 
-        const themes = [
-            { id: "glass", label: "🌙 Glass" },
-            { id: "espresso", label: "☕ Espresso" },
-            { id: "light", label: "☀️ Light" }
-        ];
-        const savedTheme = localStorage.getItem("studyroom_theme") || "glass";
-        let themeIdx = themes.findIndex((t) => t.id === savedTheme);
-        if (themeIdx < 0) themeIdx = 0;
+      const themes = [
+        { id: "glass", label: "🌙 Glass" },
+        { id: "espresso", label: "☕ Espresso" },
+        { id: "light", label: "☀️ Light" },
+      ];
+      const savedTheme = localStorage.getItem("studyroom_theme") || "glass";
+      let themeIdx = themes.findIndex((t) => t.id === savedTheme);
+      if (themeIdx < 0) themeIdx = 0;
 
-        function applyTheme(idx) {
-            const t = themes[idx];
-            document.documentElement.setAttribute("data-theme", t.id);
-            themeBtn.textContent = t.label;
-            localStorage.setItem("studyroom_theme", t.id);
-        }
+      function applyTheme(idx) {
+        const t = themes[idx];
+        document.documentElement.setAttribute("data-theme", t.id);
+        themeBtn.textContent = t.label;
+        localStorage.setItem("studyroom_theme", t.id);
+      }
+      applyTheme(themeIdx);
+      themeBtn.addEventListener("click", () => {
+        themeIdx = (themeIdx + 1) % themes.length;
         applyTheme(themeIdx);
-        themeBtn.addEventListener("click", () => {
-            themeIdx = (themeIdx + 1) % themes.length;
-            applyTheme(themeIdx);
+      });
+
+      function spawnFloatingEmoji(emoji) {
+        const el = document.createElement("div");
+        el.className = "floating-emoji";
+        el.textContent = String(emoji || "");
+        el.style.left = 15 + Math.random() * 70 + "vw";
+        reactionLayer.appendChild(el);
+        setTimeout(() => el.remove(), 2300);
+      }
+
+      // Custom timer sub-mode state
+      const customSubState = {
+        Studying: "Focus",
+        Break: "Short",
+      };
+
+      customModeSelect.addEventListener("change", () => {
+        const isBreak = customModeSelect.value === "Break";
+        customStudySubToggle.classList.toggle("hidden", isBreak);
+        customBreakSubToggle.classList.toggle("hidden", !isBreak);
+      });
+
+      document.querySelectorAll(".custom-sub-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const group = btn.dataset.group;
+          const sub = btn.dataset.sub;
+          customSubState[group] = sub;
+          const container =
+            group === "Studying" ? customStudySubToggle : customBreakSubToggle;
+          container.querySelectorAll(".custom-sub-btn").forEach((b) => {
+            b.classList.toggle("active", b === btn);
+          });
         });
+      });
 
-        let soundEnabled = localStorage.getItem("studyroom_sound") !== "off";
-        function updateSoundBtn() {
-            chimeToggleBtn.textContent = soundEnabled ? "🔔 Sound On" : "🔇 Muted";
+      let userName = "";
+      let isKicked = false;
+      let selectedPrivacy = "public";
+      let joinSelectedPrivacy = "public";
+      let roomMeta = { visibility: "public", password: "", hostId: null };
+      let timerState = {
+        duration: 1500,
+        remaining: 1500,
+        running: false,
+        endTime: null,
+        label: "Studying · Focus",
+      };
+      let wasRunningLocally = false;
+      let typingTimeout = null;
+      let myCompletedIds = [];
+      let lastPresenceData = {};
+      let lastTypingData = {};
+      let seenReactions = new Set();
+      let presenceDisconnectRef = null;
+      let typingDisconnectRef = null;
+      let unsubs = [];
+
+      function generateRoomCode() {
+        return "ROOM-" + Math.random().toString(36).slice(2, 6).toUpperCase();
+      }
+
+      function getInitialRoom() {
+        const match = window.location.hash.match(/room=([A-Za-z0-9_-]{1,20})/);
+        if (match) return match[1].toUpperCase();
+        const code = generateRoomCode();
+        window.location.hash = `room=${code}`;
+        return code;
+      }
+
+      let currentRoom = getInitialRoom();
+      modalNameInput.value = localStorage.getItem("studyroom_name") || "";
+
+      function isHost() {
+        return roomMeta.hostId === userId;
+      }
+
+      function syncHostControlsUI() {
+        const host = isHost();
+        hostTimerControls.classList.toggle("hidden", !host);
+        guestTimerNote.classList.toggle("hidden", host);
+      }
+
+      function setJoinPrivacyUI(mode) {
+        joinSelectedPrivacy = mode;
+        joinVisPublicBtn.classList.toggle("active", mode === "public");
+        joinVisPrivateBtn.classList.toggle("active", mode === "private");
+        if (mode === "private") {
+          modalPasswordLabel.textContent = "Set Room Password";
+          modalPasswordInput.placeholder = "Create a password for this room";
+          modalPasswordGroup.classList.remove("hidden");
+          modalPasswordInput.required = true;
+        } else {
+          modalPasswordGroup.classList.add("hidden");
+          modalPasswordInput.required = false;
+          modalPasswordInput.value = "";
         }
-        updateSoundBtn();
-        chimeToggleBtn.addEventListener("click", () => {
-            soundEnabled = !soundEnabled;
-            localStorage.setItem("studyroom_sound", soundEnabled ? "on" : "off");
-            updateSoundBtn();
+      }
+
+      joinVisPublicBtn.addEventListener("click", () =>
+        setJoinPrivacyUI("public"),
+      );
+      joinVisPrivateBtn.addEventListener("click", () =>
+        setJoinPrivacyUI("private"),
+      );
+
+      async function checkRoomMetaForJoin(code) {
+        modalError.textContent = "";
+        modalPasswordInput.value = "";
+        modalSubmitBtn.disabled = false;
+        try {
+          const snap = await get(ref(db, `rooms/${code}/meta`));
+          const meta = snap.val();
+
+          if (!meta) {
+            roomMeta = { visibility: "public", password: "", hostId: null };
+            modalRoomLabel.textContent = `Creating new room ${code}. Enter your name and choose privacy:`;
+            modalHostPrivacyGroup.classList.remove("hidden");
+            modalSubmitBtn.textContent = "Create & Enter Room";
+            setJoinPrivacyUI("public");
+          } else if (meta.visibility === "private") {
+            roomMeta = meta;
+            modalHostPrivacyGroup.classList.add("hidden");
+            modalRoomLabel.textContent = `${code} is a private room. Enter your name and password to join.`;
+            modalPasswordLabel.textContent = "Room Password";
+            modalPasswordInput.placeholder = "Enter session password";
+            modalPasswordGroup.classList.remove("hidden");
+            modalPasswordInput.required = true;
+            modalSubmitBtn.textContent = "Enter Room";
+          } else {
+            roomMeta = meta;
+            modalHostPrivacyGroup.classList.add("hidden");
+            modalRoomLabel.textContent = `Enter your name to join ${code}`;
+            modalPasswordGroup.classList.add("hidden");
+            modalPasswordInput.required = false;
+            modalSubmitBtn.textContent = "Enter Room";
+          }
+        } catch (err) {
+          roomMeta = { visibility: "public", password: "", hostId: null };
+          modalHostPrivacyGroup.classList.add("hidden");
+          modalRoomLabel.textContent = `Enter your name to join ${code}`;
+          modalPasswordGroup.classList.add("hidden");
+          modalPasswordInput.required = false;
+          modalSubmitBtn.textContent = "Enter Room";
+          modalError.textContent =
+            "Could not reach Firebase. Check your connection or database rules.";
+        }
+      }
+
+      checkRoomMetaForJoin(currentRoom);
+
+      onValue(ref(db, ".info/connected"), (snap) => {
+        const connected = snap.val() === true;
+        statusDot.classList.toggle("connected", connected);
+        if (connected && userName && currentRoom && !isKicked) {
+          updatePresence();
+        }
+      });
+
+      function cancelDisconnectHooks() {
+        if (presenceDisconnectRef) {
+          presenceDisconnectRef.cancel().catch(() => {});
+          presenceDisconnectRef = null;
+        }
+        if (typingDisconnectRef) {
+          typingDisconnectRef.cancel().catch(() => {});
+          typingDisconnectRef = null;
+        }
+      }
+
+      function clearListeners() {
+        unsubs.forEach((fn) => fn());
+        unsubs = [];
+      }
+
+      function updateVisibilityBadge(visibility) {
+        const isPrivate = visibility === "private";
+        roomVisibilityBadge.textContent = isPrivate ? "🔒 Private" : "Public";
+        roomVisibilityBadge.className = `badge ${isPrivate ? "private" : "public"}`;
+      }
+
+      function updatePresence() {
+        if (!userName || !currentRoom || isKicked) return;
+        if (presenceDisconnectRef) {
+          presenceDisconnectRef.cancel().catch(() => {});
+          presenceDisconnectRef = null;
+        }
+        const userRef = ref(db, `rooms/${currentRoom}/presence/${userId}`);
+        set(userRef, {
+          name: userName,
+          status: statusSelect.value,
+          updatedAt: Date.now(),
         });
+        presenceDisconnectRef = onDisconnect(userRef);
+        presenceDisconnectRef.remove();
+      }
 
-        function playChime() {
-            if (!soundEnabled) return;
-            try {
-                const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                if (!AudioCtx) return;
-                const ctx = new AudioCtx();
-                const now = ctx.currentTime;
-                [523.25, 659.25, 783.99].forEach((freq, i) => {
-                    const osc = ctx.createOscillator();
-                    const gain = ctx.createGain();
-                    osc.type = "sine";
-                    osc.frequency.setValueAtTime(freq, now + i * 0.14);
-                    gain.gain.setValueAtTime(0.001, now + i * 0.14);
-                    gain.gain.exponentialRampToValueAtTime(0.14, now + i * 0.14 + 0.04);
-                    gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.14 + 1.1);
-                    osc.connect(gain);
-                    gain.connect(ctx.destination);
-                    osc.start(now + i * 0.14);
-                    osc.stop(now + i * 0.14 + 1.15);
-                });
-                setTimeout(() => {
-                    if (ctx.state !== "closed") ctx.close().catch(() => { });
-                }, 1600);
-            } catch (e) { }
+      function renderTypingIndicator() {
+        const now = Date.now();
+        const others = Object.entries(lastTypingData || {})
+          .filter(
+            ([id, val]) =>
+              id !== userId &&
+              val &&
+              val.isTyping &&
+              (!val.ts || now - val.ts < 5000),
+          )
+          .map(([, val]) => val.name);
+        if (others.length === 1) {
+          typingIndicator.textContent = `${others[0]} is typing...`;
+        } else if (others.length > 1) {
+          typingIndicator.textContent = `${others.join(", ")} are typing...`;
+        } else {
+          typingIndicator.textContent = "";
         }
+      }
 
-        function spawnFloatingEmoji(emoji) {
-            const el = document.createElement("div");
-            el.className = "floating-emoji";
-            el.textContent = String(emoji || "");
-            el.style.left = (15 + Math.random() * 70) + "vw";
-            reactionLayer.appendChild(el);
-            setTimeout(() => el.remove(), 2300);
-        }
+      function formatTime(sec) {
+        const s = Math.max(0, Math.floor(Number(sec) || 0));
+        const m = String(Math.floor(s / 60)).padStart(2, "0");
+        const rem = String(s % 60).padStart(2, "0");
+        return `${m}:${rem}`;
+      }
 
-        let userName = "";
-        let isKicked = false;
-        let selectedPrivacy = "public";
-        let joinSelectedPrivacy = "public";
-        let roomMeta = { visibility: "public", password: "", hostId: null };
-        let timerState = { duration: 1500, remaining: 1500, running: false, endTime: null, label: "Studying · Focus" };
-        let lastTimerChimedFor = null;
-        let wasRunningLocally = false;
-        let typingTimeout = null;
-        let myCompletedIds = [];
-        let lastPresenceData = {};
-        let lastTypingData = {};
-        let seenReactions = new Set();
-        let presenceDisconnectRef = null;
-        let typingDisconnectRef = null;
-        let unsubs = [];
+      function renderTimer() {
+        const dur = Math.max(1, Number(timerState.duration) || 1500);
+        let left = Number(timerState.remaining);
+        if (Number.isNaN(left)) left = dur;
 
-        function generateRoomCode() {
-            return "ROOM-" + Math.random().toString(36).slice(2, 6).toUpperCase();
-        }
-
-        function getInitialRoom() {
-            const match = window.location.hash.match(/room=([A-Za-z0-9_-]{1,20})/);
-            if (match) return match[1].toUpperCase();
-            const code = generateRoomCode();
-            window.location.hash = `room=${code}`;
-            return code;
-        }
-
-        let currentRoom = getInitialRoom();
-        modalNameInput.value = localStorage.getItem("studyroom_name") || "";
-
-        function isHost() {
-            return roomMeta.hostId === userId;
-        }
-
-        function syncHostControlsUI() {
-            const host = isHost();
-            hostTimerControls.classList.toggle("hidden", !host);
-            guestTimerNote.classList.toggle("hidden", host);
-        }
-
-        function setJoinPrivacyUI(mode) {
-            joinSelectedPrivacy = mode;
-            joinVisPublicBtn.classList.toggle("active", mode === "public");
-            joinVisPrivateBtn.classList.toggle("active", mode === "private");
-            if (mode === "private") {
-                modalPasswordLabel.textContent = "Set Room Password";
-                modalPasswordInput.placeholder = "Create a password for this room";
-                modalPasswordGroup.classList.remove("hidden");
-                modalPasswordInput.required = true;
-            } else {
-                modalPasswordGroup.classList.add("hidden");
-                modalPasswordInput.required = false;
-                modalPasswordInput.value = "";
-            }
-        }
-
-        joinVisPublicBtn.addEventListener("click", () => setJoinPrivacyUI("public"));
-        joinVisPrivateBtn.addEventListener("click", () => setJoinPrivacyUI("private"));
-
-        async function checkRoomMetaForJoin(code) {
-            modalError.textContent = "";
-            modalPasswordInput.value = "";
-            modalSubmitBtn.disabled = false;
-            try {
-                const snap = await get(ref(db, `rooms/${code}/meta`));
-                const meta = snap.val();
-
-                if (!meta) {
-                    roomMeta = { visibility: "public", password: "", hostId: null };
-                    modalRoomLabel.textContent = `Creating new room ${code}. Enter your name and choose privacy:`;
-                    modalHostPrivacyGroup.classList.remove("hidden");
-                    modalSubmitBtn.textContent = "Create & Enter Room";
-                    setJoinPrivacyUI("public");
-                } else if (meta.visibility === "private") {
-                    roomMeta = meta;
-                    modalHostPrivacyGroup.classList.add("hidden");
-                    modalRoomLabel.textContent = `${code} is a private room. Enter your name and password to join.`;
-                    modalPasswordLabel.textContent = "Room Password";
-                    modalPasswordInput.placeholder = "Enter session password";
-                    modalPasswordGroup.classList.remove("hidden");
-                    modalPasswordInput.required = true;
-                    modalSubmitBtn.textContent = "Enter Room";
-                } else {
-                    roomMeta = meta;
-                    modalHostPrivacyGroup.classList.add("hidden");
-                    modalRoomLabel.textContent = `Enter your name to join ${code}`;
-                    modalPasswordGroup.classList.add("hidden");
-                    modalPasswordInput.required = false;
-                    modalSubmitBtn.textContent = "Enter Room";
-                }
-            } catch (err) {
-                roomMeta = { visibility: "public", password: "", hostId: null };
-                modalHostPrivacyGroup.classList.add("hidden");
-                modalRoomLabel.textContent = `Enter your name to join ${code}`;
-                modalPasswordGroup.classList.add("hidden");
-                modalPasswordInput.required = false;
-                modalSubmitBtn.textContent = "Enter Room";
-                modalError.textContent = "Could not reach Firebase. Check your connection or database rules.";
-            }
-        }
-
-        checkRoomMetaForJoin(currentRoom);
-
-        onValue(ref(db, ".info/connected"), (snap) => {
-            const connected = snap.val() === true;
-            statusDot.classList.toggle("connected", connected);
-            if (connected && userName && currentRoom && !isKicked) {
-                updatePresence();
-            }
-        });
-
-        function cancelDisconnectHooks() {
-            if (presenceDisconnectRef) {
-                presenceDisconnectRef.cancel().catch(() => { });
-                presenceDisconnectRef = null;
-            }
-            if (typingDisconnectRef) {
-                typingDisconnectRef.cancel().catch(() => { });
-                typingDisconnectRef = null;
-            }
-        }
-
-        function clearListeners() {
-            unsubs.forEach((fn) => fn());
-            unsubs = [];
-        }
-
-        function updateVisibilityBadge(visibility) {
-            const isPrivate = visibility === "private";
-            roomVisibilityBadge.textContent = isPrivate ? "🔒 Private" : "Public";
-            roomVisibilityBadge.className = `badge ${isPrivate ? "private" : "public"}`;
-        }
-
-        function updatePresence() {
-            if (!userName || !currentRoom || isKicked) return;
-            if (presenceDisconnectRef) {
-                presenceDisconnectRef.cancel().catch(() => { });
-                presenceDisconnectRef = null;
-            }
-            const userRef = ref(db, `rooms/${currentRoom}/presence/${userId}`);
-            set(userRef, {
-                name: userName,
-                status: statusSelect.value,
-                updatedAt: Date.now()
-            });
-            presenceDisconnectRef = onDisconnect(userRef);
-            presenceDisconnectRef.remove();
-        }
-
-        function renderTypingIndicator() {
-            const now = Date.now();
-            const others = Object.entries(lastTypingData || {})
-                .filter(([id, val]) => id !== userId && val && val.isTyping && (!val.ts || now - val.ts < 5000))
-                .map(([, val]) => val.name);
-            if (others.length === 1) {
-                typingIndicator.textContent = `${others[0]} is typing...`;
-            } else if (others.length > 1) {
-                typingIndicator.textContent = `${others.join(", ")} are typing...`;
-            } else {
-                typingIndicator.textContent = "";
-            }
-        }
-
-        function formatTime(sec) {
-            const s = Math.max(0, Math.floor(Number(sec) || 0));
-            const m = String(Math.floor(s / 60)).padStart(2, "0");
-            const rem = String(s % 60).padStart(2, "0");
-            return `${m}:${rem}`;
-        }
-
-        function renderTimer() {
-            const dur = Math.max(1, Number(timerState.duration) || 1500);
-            let left = Number(timerState.remaining);
-            if (Number.isNaN(left)) left = dur;
-
-            if (timerState.running && timerState.endTime) {
-                left = Math.max(0, Math.round((timerState.endTime - Date.now()) / 1000));
-                if (left === 0 && wasRunningLocally && lastTimerChimedFor !== timerState.endTime) {
-                    lastTimerChimedFor = timerState.endTime;
-                    playChime();
-                    if (isHost() && !isKicked) {
-                        set(ref(db, `rooms/${currentRoom}/timer`), {
-                            ...timerState,
-                            running: false,
-                            remaining: 0,
-                            endTime: null
-                        });
-                    }
-                }
-                wasRunningLocally = left > 0;
-            } else {
-                wasRunningLocally = false;
-            }
-
-            left = Math.min(dur, Math.max(0, left));
-            const formatted = formatTime(left);
-            const label = timerState.label || "Studying · Focus";
-
-            timerDisplay.textContent = formatted;
-            timerMode.textContent = label;
-            startPauseBtn.textContent = timerState.running ? "Pause" : "Start";
-
-            const ratio = left / dur;
-            ringProgress.style.strokeDashoffset = String(RING_CIRCUMFERENCE * (1 - ratio));
-            const isBreak = label.toLowerCase().includes("break");
-            ringProgress.style.stroke = isBreak ? "var(--break-color)" : "var(--study-color)";
-
-            document.title = timerState.running
-                ? `(${formatted}) ${label} · StudyRoom`
-                : `StudyRoom — ${currentRoom}`;
-        }
-
-        function setRoomTimer(mins, label) {
-            if (!isHost() || isKicked) return;
-            const cleanMins = Math.round(Math.max(1, Math.min(240, Number(mins) || 25)));
-            const secs = cleanMins * 60;
-            lastTimerChimedFor = null;
+        if (timerState.running && timerState.endTime) {
+          left = Math.max(
+            0,
+            Math.round((timerState.endTime - Date.now()) / 1000),
+          );
+          if (left === 0 && wasRunningLocally) {
             wasRunningLocally = false;
-            set(ref(db, `rooms/${currentRoom}/timer`), {
-                duration: secs,
-                remaining: secs,
+            if (isHost() && !isKicked) {
+              set(ref(db, `rooms/${currentRoom}/timer`), {
+                ...timerState,
                 running: false,
+                remaining: 0,
                 endTime: null,
-                label
-            });
+              });
+            }
+          } else {
+            wasRunningLocally = left > 0;
+          }
+        } else {
+          wasRunningLocally = false;
         }
 
-        function escapeHtml(str) {
-            return String(str).replace(/[&<>"']/g, (c) => ({
-                "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-            }[c]));
-        }
+        left = Math.min(dur, Math.max(0, left));
+        const formatted = formatTime(left);
+        const label = timerState.label || "Studying · Focus";
 
-        function renderPresence(data) {
-            presenceContainer.innerHTML = "";
-            let partnerFound = false;
+        timerDisplay.textContent = formatted;
+        timerMode.textContent = label;
+        startPauseBtn.textContent = timerState.running ? "Pause" : "Start";
 
-            Object.entries(data || {}).forEach(([id, info]) => {
-                const isMe = id === userId;
-                const isThisHost = id === roomMeta.hostId;
-                if (!isMe && !partnerFound) {
-                    partnerFound = true;
-                    partnerGoalsTitle.textContent = `${info.name}'s Goals`;
-                }
+        const ratio = left / dur;
+        ringProgress.style.strokeDashoffset = String(
+          RING_CIRCUMFERENCE * (1 - ratio),
+        );
+        const isBreak = label.toLowerCase().includes("break");
+        ringProgress.style.stroke = isBreak
+          ? "var(--break-color)"
+          : "var(--study-color)";
 
-                const row = document.createElement("div");
-                row.className = "presence-item";
-                row.innerHTML = `
+        document.title = timerState.running
+          ? `(${formatted}) ${label} · StudyRoom`
+          : `StudyRoom — ${currentRoom}`;
+      }
+
+      function setRoomTimer(mins, label) {
+        if (!isHost() || isKicked) return;
+        const cleanMins = Math.round(
+          Math.max(1, Math.min(240, Number(mins) || 25)),
+        );
+        const secs = cleanMins * 60;
+        wasRunningLocally = false;
+        set(ref(db, `rooms/${currentRoom}/timer`), {
+          duration: secs,
+          remaining: secs,
+          running: false,
+          endTime: null,
+          label,
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str).replace(
+          /[&<>"']/g,
+          (c) =>
+            ({
+              "&": "&amp;",
+              "<": "&lt;",
+              ">": "&gt;",
+              '"': "&quot;",
+              "'": "&#39;",
+            })[c],
+        );
+      }
+
+      function renderPresence(data) {
+        presenceContainer.innerHTML = "";
+        let partnerFound = false;
+
+        Object.entries(data || {}).forEach(([id, info]) => {
+          const isMe = id === userId;
+          const isThisHost = id === roomMeta.hostId;
+          if (!isMe && !partnerFound) {
+            partnerFound = true;
+            partnerGoalsTitle.textContent = `${info.name}'s Goals`;
+          }
+
+          const row = document.createElement("div");
+          row.className = "presence-item";
+          row.innerHTML = `
           <span class="presence-name">
             <span class="presence-dot ${escapeHtml(info.status)}"></span>
             <span>${escapeHtml(info.name)} ${isMe ? "(you)" : ""}</span>
@@ -1557,535 +1755,628 @@
           </span>
         `;
 
-                const makeHostBtn = row.querySelector(".make-host-btn");
-                if (makeHostBtn) {
-                    makeHostBtn.addEventListener("click", () => {
-                        if (!isHost() || isKicked) return;
-                        update(ref(db, `rooms/${currentRoom}/meta`), { hostId: id });
-                    });
-                }
-
-                const kickBtn = row.querySelector(".kick-btn");
-                if (kickBtn) {
-                    kickBtn.addEventListener("click", () => {
-                        if (!isHost() || isKicked) return;
-                        set(ref(db, `rooms/${currentRoom}/kicked/${id}`), Date.now());
-                        remove(ref(db, `rooms/${currentRoom}/presence/${id}`));
-                        remove(ref(db, `rooms/${currentRoom}/typing/${id}`));
-                    });
-                }
-
-                presenceContainer.appendChild(row);
+          const makeHostBtn = row.querySelector(".make-host-btn");
+          if (makeHostBtn) {
+            makeHostBtn.addEventListener("click", () => {
+              if (!isHost() || isKicked) return;
+              update(ref(db, `rooms/${currentRoom}/meta`), { hostId: id });
             });
+          }
 
-            if (!partnerFound) {
-                partnerGoalsTitle.textContent = "Partner's Goals";
-            }
+          const kickBtn = row.querySelector(".kick-btn");
+          if (kickBtn) {
+            kickBtn.addEventListener("click", () => {
+              if (!isHost() || isKicked) return;
+              set(ref(db, `rooms/${currentRoom}/kicked/${id}`), Date.now());
+              remove(ref(db, `rooms/${currentRoom}/presence/${id}`));
+              remove(ref(db, `rooms/${currentRoom}/typing/${id}`));
+            });
+          }
+
+          presenceContainer.appendChild(row);
+        });
+
+        if (!partnerFound) {
+          partnerGoalsTitle.textContent = "Partner's Goals";
+        }
+      }
+
+      function renderTaskColumn(listEl, statsEl, progressEl, items, isMine) {
+        const doneItems = items.filter(([, t]) => t.done);
+        statsEl.textContent = `${doneItems.length} / ${items.length}`;
+        progressEl.style.width = items.length
+          ? `${(doneItems.length / items.length) * 100}%`
+          : "0%";
+
+        if (isMine) {
+          myCompletedIds = doneItems.map(([id]) => id);
+          clearDoneBtn.classList.toggle("hidden", myCompletedIds.length === 0);
         }
 
-        function renderTaskColumn(listEl, statsEl, progressEl, items, isMine) {
-            const doneItems = items.filter(([, t]) => t.done);
-            statsEl.textContent = `${doneItems.length} / ${items.length}`;
-            progressEl.style.width = items.length ? `${(doneItems.length / items.length) * 100}%` : "0%";
+        listEl.innerHTML = "";
+        if (items.length === 0) {
+          listEl.innerHTML = `<div class="empty-state">${isMine ? "Add your first goal above" : "No goals added yet"}</div>`;
+          return;
+        }
 
-            if (isMine) {
-                myCompletedIds = doneItems.map(([id]) => id);
-                clearDoneBtn.classList.toggle("hidden", myCompletedIds.length === 0);
-            }
-
-            listEl.innerHTML = "";
-            if (items.length === 0) {
-                listEl.innerHTML = `<div class="empty-state">${isMine ? "Add your first goal above" : "No goals added yet"}</div>`;
-                return;
-            }
-
-            items.forEach(([id, t]) => {
-                const el = document.createElement("div");
-                el.className = `task-item ${t.done ? "done" : ""}`;
-                el.innerHTML = `
+        items.forEach(([id, t]) => {
+          const el = document.createElement("div");
+          el.className = `task-item ${t.done ? "done" : ""}`;
+          el.innerHTML = `
           <input type="checkbox" ${t.done ? "checked" : ""} ${isMine ? "" : "disabled"} />
           <span class="text">${escapeHtml(t.text)}</span>
           <span class="badge prio-${t.priority || "med"}">${escapeHtml((t.priority || "med").toUpperCase())}</span>
           ${isMine ? `<button type="button" class="delete-btn" title="Delete">&times;</button>` : ""}
         `;
 
-                if (isMine) {
-                    const cb = el.querySelector("input");
-                    cb.addEventListener("change", async (e) => {
-                        if (isKicked) return;
-                        cb.disabled = true;
-                        try {
-                            await update(ref(db, `rooms/${currentRoom}/tasks/${id}`), { done: e.target.checked });
-                        } finally {
-                            cb.disabled = false;
-                        }
-                    });
-                    el.querySelector(".delete-btn").addEventListener("click", () => {
-                        if (isKicked) return;
-                        remove(ref(db, `rooms/${currentRoom}/tasks/${id}`));
-                    });
-                }
-
-                listEl.appendChild(el);
+          if (isMine) {
+            const cb = el.querySelector("input");
+            cb.addEventListener("change", async (e) => {
+              if (isKicked) return;
+              cb.disabled = true;
+              try {
+                await update(ref(db, `rooms/${currentRoom}/tasks/${id}`), {
+                  done: e.target.checked,
+                });
+              } finally {
+                cb.disabled = false;
+              }
             });
+            el.querySelector(".delete-btn").addEventListener("click", () => {
+              if (isKicked) return;
+              remove(ref(db, `rooms/${currentRoom}/tasks/${id}`));
+            });
+          }
+
+          listEl.appendChild(el);
+        });
+      }
+
+      async function leaveCurrentRoom(transferHostIfNeeded = false) {
+        if (userName && currentRoom) {
+          if (transferHostIfNeeded && isHost()) {
+            const nextHostId = Object.keys(lastPresenceData || {}).find(
+              (id) => id !== userId,
+            );
+            if (nextHostId) {
+              await update(ref(db, `rooms/${currentRoom}/meta`), {
+                hostId: nextHostId,
+              }).catch(() => {});
+            }
+          }
+          cancelDisconnectHooks();
+          remove(ref(db, `rooms/${currentRoom}/presence/${userId}`));
+          remove(ref(db, `rooms/${currentRoom}/typing/${userId}`));
+        }
+        clearTimeout(typingTimeout);
+        clearListeners();
+      }
+
+      function joinRoom(roomCode) {
+        const nextRoom = roomCode.trim().toUpperCase();
+        if (userName && currentRoom && currentRoom !== nextRoom) {
+          leaveCurrentRoom(false);
+        } else {
+          clearTimeout(typingTimeout);
+          clearListeners();
         }
 
-        async function leaveCurrentRoom(transferHostIfNeeded = false) {
-            if (userName && currentRoom) {
-                if (transferHostIfNeeded && isHost()) {
-                    const nextHostId = Object.keys(lastPresenceData || {}).find((id) => id !== userId);
-                    if (nextHostId) {
-                        await update(ref(db, `rooms/${currentRoom}/meta`), { hostId: nextHostId }).catch(() => { });
-                    }
-                }
-                cancelDisconnectHooks();
-                remove(ref(db, `rooms/${currentRoom}/presence/${userId}`));
-                remove(ref(db, `rooms/${currentRoom}/typing/${userId}`));
-            }
-            clearTimeout(typingTimeout);
-            clearListeners();
+        isKicked = false;
+        chatBox.innerHTML = "";
+        typingIndicator.textContent = "";
+        presenceContainer.innerHTML = "";
+        partnerGoalsTitle.textContent = "Partner's Goals";
+        myCompletedIds = [];
+        lastPresenceData = {};
+        lastTypingData = {};
+        seenReactions.clear();
+        clearDoneBtn.classList.add("hidden");
+        wasRunningLocally = false;
+
+        currentRoom = nextRoom;
+        window.location.hash = `room=${currentRoom}`;
+        roomBadge.textContent = currentRoom;
+        myGoalsTitle.textContent = `${userName}'s Goals`;
+        currentUserBadge.textContent = userName;
+        kickedModal.classList.add("hidden");
+
+        const joinTimestamp = Date.now();
+        updateVisibilityBadge(roomMeta.visibility);
+        syncHostControlsUI();
+        updatePresence();
+
+        if (isHost()) {
+          remove(ref(db, `rooms/${currentRoom}/kicked/${userId}`));
         }
 
-        function joinRoom(roomCode) {
-            const nextRoom = roomCode.trim().toUpperCase();
-            if (userName && currentRoom && currentRoom !== nextRoom) {
-                leaveCurrentRoom(false);
-            } else {
-                clearTimeout(typingTimeout);
-                clearListeners();
+        const unsubMeta = onValue(
+          ref(db, `rooms/${currentRoom}/meta`),
+          (snap) => {
+            const meta = snap.val();
+            if (meta) {
+              roomMeta = meta;
+              updateVisibilityBadge(meta.visibility || "public");
+              syncHostControlsUI();
+              renderPresence(lastPresenceData);
             }
+          },
+        );
 
-            isKicked = false;
+        const unsubKicked = onValue(
+          ref(db, `rooms/${currentRoom}/kicked/${userId}`),
+          (snap) => {
+            if (snap.val()) {
+              isKicked = true;
+              leaveCurrentRoom(false);
+              kickedModal.classList.remove("hidden");
+            }
+          },
+        );
+
+        const unsubPresence = onValue(
+          ref(db, `rooms/${currentRoom}/presence`),
+          (snap) => {
+            lastPresenceData = snap.val() || {};
+            renderPresence(lastPresenceData);
+          },
+        );
+
+        const unsubTimer = onValue(
+          ref(db, `rooms/${currentRoom}/timer`),
+          (snap) => {
+            timerState = snap.val() || {
+              duration: 1500,
+              remaining: 1500,
+              running: false,
+              endTime: null,
+              label: "Studying · Focus",
+            };
+            renderTimer();
+          },
+        );
+
+        const unsubTasks = onValue(
+          ref(db, `rooms/${currentRoom}/tasks`),
+          (snap) => {
+            const data = snap.val() || {};
+            const entries = Object.entries(data);
+
+            const myItems = entries.filter(([, t]) => t.ownerId === userId);
+            const partnerItems = entries.filter(
+              ([, t]) => t.ownerId !== userId,
+            );
+
+            renderTaskColumn(myTaskList, myStats, myProgress, myItems, true);
+            renderTaskColumn(
+              partnerTaskList,
+              partnerStats,
+              partnerProgress,
+              partnerItems,
+              false,
+            );
+          },
+        );
+
+        const unsubChat = onValue(
+          ref(db, `rooms/${currentRoom}/messages`),
+          (snap) => {
+            const wasNearBottom =
+              chatBox.scrollHeight - chatBox.scrollTop - chatBox.clientHeight <
+              60;
+            const data = snap.val() || {};
+            const messages = Object.values(data);
+            const lastMsg = messages[messages.length - 1];
+            const iSentLast = lastMsg && lastMsg.uid === userId;
+
             chatBox.innerHTML = "";
-            typingIndicator.textContent = "";
-            presenceContainer.innerHTML = "";
-            partnerGoalsTitle.textContent = "Partner's Goals";
-            myCompletedIds = [];
-            lastPresenceData = {};
-            lastTypingData = {};
-            seenReactions.clear();
-            clearDoneBtn.classList.add("hidden");
-            lastTimerChimedFor = null;
-            wasRunningLocally = false;
-
-            currentRoom = nextRoom;
-            window.location.hash = `room=${currentRoom}`;
-            roomBadge.textContent = currentRoom;
-            myGoalsTitle.textContent = `${userName}'s Goals`;
-            currentUserBadge.textContent = userName;
-            kickedModal.classList.add("hidden");
-
-            const joinTimestamp = Date.now();
-            updateVisibilityBadge(roomMeta.visibility);
-            syncHostControlsUI();
-            updatePresence();
-
-            if (isHost()) {
-                remove(ref(db, `rooms/${currentRoom}/kicked/${userId}`));
-            }
-
-            const unsubMeta = onValue(ref(db, `rooms/${currentRoom}/meta`), (snap) => {
-                const meta = snap.val();
-                if (meta) {
-                    roomMeta = meta;
-                    updateVisibilityBadge(meta.visibility || "public");
-                    syncHostControlsUI();
-                    renderPresence(lastPresenceData);
-                }
-            });
-
-            const unsubKicked = onValue(ref(db, `rooms/${currentRoom}/kicked/${userId}`), (snap) => {
-                if (snap.val()) {
-                    isKicked = true;
-                    leaveCurrentRoom(false);
-                    kickedModal.classList.remove("hidden");
-                }
-            });
-
-            const unsubPresence = onValue(ref(db, `rooms/${currentRoom}/presence`), (snap) => {
-                lastPresenceData = snap.val() || {};
-                renderPresence(lastPresenceData);
-            });
-
-            const unsubTimer = onValue(ref(db, `rooms/${currentRoom}/timer`), (snap) => {
-                const next = snap.val() || { duration: 1500, remaining: 1500, running: false, endTime: null, label: "Studying · Focus" };
-                if (next.running && next.endTime && next.endTime !== timerState.endTime) {
-                    lastTimerChimedFor = null;
-                }
-                timerState = next;
-                renderTimer();
-            });
-
-            const unsubTasks = onValue(ref(db, `rooms/${currentRoom}/tasks`), (snap) => {
-                const data = snap.val() || {};
-                const entries = Object.entries(data);
-
-                const myItems = entries.filter(([, t]) => t.ownerId === userId);
-                const partnerItems = entries.filter(([, t]) => t.ownerId !== userId);
-
-                renderTaskColumn(myTaskList, myStats, myProgress, myItems, true);
-                renderTaskColumn(partnerTaskList, partnerStats, partnerProgress, partnerItems, false);
-            });
-
-            const unsubChat = onValue(ref(db, `rooms/${currentRoom}/messages`), (snap) => {
-                const wasNearBottom = chatBox.scrollHeight - chatBox.scrollTop - chatBox.clientHeight < 60;
-                const data = snap.val() || {};
-                const messages = Object.values(data);
-                const lastMsg = messages[messages.length - 1];
-                const iSentLast = lastMsg && lastMsg.uid === userId;
-
-                chatBox.innerHTML = "";
-                messages.forEach((m) => {
-                    const div = document.createElement("div");
-                    div.className = `msg ${m.uid === userId ? "mine" : ""}`;
-                    const time = m.ts ? new Date(m.ts).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
-                    div.innerHTML = `
+            messages.forEach((m) => {
+              const div = document.createElement("div");
+              div.className = `msg ${m.uid === userId ? "mine" : ""}`;
+              const time = m.ts
+                ? new Date(m.ts).toLocaleTimeString([], {
+                    hour: "2-digit",
+                    minute: "2-digit",
+                  })
+                : "";
+              div.innerHTML = `
             <div class="msg-meta">
               <strong>${escapeHtml(m.name || "Anon")}</strong>
               <span>${time}</span>
             </div>
             <div>${escapeHtml(m.text)}</div>
           `;
-                    chatBox.appendChild(div);
-                });
-
-                if (wasNearBottom || iSentLast) {
-                    chatBox.scrollTop = chatBox.scrollHeight;
-                }
+              chatBox.appendChild(div);
             });
 
-            const unsubTyping = onValue(ref(db, `rooms/${currentRoom}/typing`), (snap) => {
-                lastTypingData = snap.val() || {};
-                renderTypingIndicator();
-            });
+            if (wasNearBottom || iSentLast) {
+              chatBox.scrollTop = chatBox.scrollHeight;
+            }
+          },
+        );
 
-            const unsubReactions = onChildAdded(ref(db, `rooms/${currentRoom}/reactions`), (snap) => {
-                const key = snap.key;
-                const r = snap.val();
-                if (!key || seenReactions.has(key)) return;
-                seenReactions.add(key);
-                if (r && r.ts && r.ts >= joinTimestamp - 1000) {
-                    spawnFloatingEmoji(r.emoji);
-                }
-            });
+        const unsubTyping = onValue(
+          ref(db, `rooms/${currentRoom}/typing`),
+          (snap) => {
+            lastTypingData = snap.val() || {};
+            renderTypingIndicator();
+          },
+        );
 
-            unsubs = [unsubMeta, unsubKicked, unsubPresence, unsubTimer, unsubTasks, unsubChat, unsubTyping, unsubReactions];
+        const unsubReactions = onChildAdded(
+          ref(db, `rooms/${currentRoom}/reactions`),
+          (snap) => {
+            const key = snap.key;
+            const r = snap.val();
+            if (!key || seenReactions.has(key)) return;
+            seenReactions.add(key);
+            if (r && r.ts && r.ts >= joinTimestamp - 1000) {
+              spawnFloatingEmoji(r.emoji);
+            }
+          },
+        );
+
+        unsubs = [
+          unsubMeta,
+          unsubKicked,
+          unsubPresence,
+          unsubTimer,
+          unsubTasks,
+          unsubChat,
+          unsubTyping,
+          unsubReactions,
+        ];
+      }
+
+      logoutBtn.addEventListener("click", async () => {
+        logoutBtn.disabled = true;
+        try {
+          await leaveCurrentRoom(true);
+          userName = "";
+          isKicked = false;
+          currentUserBadge.textContent = "—";
+          presenceContainer.innerHTML = "";
+          chatBox.innerHTML = "";
+          typingIndicator.textContent = "";
+          myTaskList.innerHTML = "";
+          partnerTaskList.innerHTML = "";
+          partnerGoalsTitle.textContent = "Partner's Goals";
+          myGoalsTitle.textContent = "My Goals";
+          document.title = "StudyRoom — Co-Working & Focus";
+          nameModal.classList.remove("hidden");
+          checkRoomMetaForJoin(currentRoom);
+        } finally {
+          logoutBtn.disabled = false;
+        }
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (
+          e.key === "Escape" &&
+          !createSessionModal.classList.contains("hidden")
+        ) {
+          createSessionModal.classList.add("hidden");
+        }
+      });
+
+      window.addEventListener("hashchange", () => {
+        const match = window.location.hash.match(/room=([A-Za-z0-9_-]{1,20})/);
+        const nextRoom = match ? match[1].toUpperCase() : null;
+        if (!nextRoom || nextRoom === currentRoom) return;
+        leaveCurrentRoom(false);
+        currentRoom = nextRoom;
+        isKicked = false;
+        nameModal.classList.remove("hidden");
+        checkRoomMetaForJoin(currentRoom);
+      });
+
+      nameModalForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        modalError.textContent = "";
+        const entered = modalNameInput.value.trim();
+        if (!entered) {
+          modalError.textContent = "Please enter your name.";
+          return;
         }
 
-        // Log Out button
-        logoutBtn.addEventListener("click", async () => {
-            logoutBtn.disabled = true;
-            try {
-                await leaveCurrentRoom(true);
-                userName = "";
-                isKicked = false;
-                currentUserBadge.textContent = "—";
-                presenceContainer.innerHTML = "";
-                chatBox.innerHTML = "";
-                typingIndicator.textContent = "";
-                myTaskList.innerHTML = "";
-                partnerTaskList.innerHTML = "";
-                partnerGoalsTitle.textContent = "Partner's Goals";
-                myGoalsTitle.textContent = "My Goals";
-                document.title = "StudyRoom — Co-Working & Focus";
-                nameModal.classList.remove("hidden");
-                checkRoomMetaForJoin(currentRoom);
-            } finally {
-                logoutBtn.disabled = false;
+        modalSubmitBtn.disabled = true;
+        try {
+          const metaRef = ref(db, `rooms/${currentRoom}/meta`);
+          const snap = await get(metaRef);
+          let meta = snap.val();
+
+          if (!meta) {
+            const password =
+              joinSelectedPrivacy === "private" ? modalPasswordInput.value : "";
+            if (joinSelectedPrivacy === "private" && !password) {
+              modalError.textContent =
+                "Please set a password for your private room.";
+              return;
             }
-        });
-
-        document.addEventListener("keydown", (e) => {
-            if (e.key === "Escape" && !createSessionModal.classList.contains("hidden")) {
-                createSessionModal.classList.add("hidden");
+            meta = {
+              visibility: joinSelectedPrivacy,
+              password,
+              hostId: userId,
+              createdAt: Date.now(),
+            };
+            await set(metaRef, meta);
+            roomMeta = meta;
+          } else if (meta.visibility === "private") {
+            modalHostPrivacyGroup.classList.add("hidden");
+            modalPasswordLabel.textContent = "Room Password";
+            modalPasswordInput.placeholder = "Enter session password";
+            const typedPw = modalPasswordInput.value;
+            if (!typedPw || typedPw !== meta.password) {
+              modalPasswordGroup.classList.remove("hidden");
+              modalPasswordInput.required = true;
+              modalError.textContent =
+                "Incorrect password for this private room.";
+              return;
             }
-        });
-
-        window.addEventListener("hashchange", () => {
-            const match = window.location.hash.match(/room=([A-Za-z0-9_-]{1,20})/);
-            const nextRoom = match ? match[1].toUpperCase() : null;
-            if (!nextRoom || nextRoom === currentRoom) return;
-            leaveCurrentRoom(false);
-            currentRoom = nextRoom;
-            isKicked = false;
-            nameModal.classList.remove("hidden");
-            checkRoomMetaForJoin(currentRoom);
-        });
-
-        nameModalForm.addEventListener("submit", async (e) => {
-            e.preventDefault();
-            modalError.textContent = "";
-            const entered = modalNameInput.value.trim();
-            if (!entered) {
-                modalError.textContent = "Please enter your name.";
-                return;
+            roomMeta = meta;
+          } else {
+            modalHostPrivacyGroup.classList.add("hidden");
+            modalPasswordGroup.classList.add("hidden");
+            roomMeta = meta;
+            if (!roomMeta.hostId) {
+              await update(metaRef, { hostId: userId });
+              roomMeta.hostId = userId;
             }
+          }
 
-            modalSubmitBtn.disabled = true;
-            try {
-                const metaRef = ref(db, `rooms/${currentRoom}/meta`);
-                const snap = await get(metaRef);
-                let meta = snap.val();
+          userName = entered;
+          localStorage.setItem("studyroom_name", userName);
+          nameModal.classList.add("hidden");
+          joinRoom(currentRoom);
+        } catch (err) {
+          modalError.textContent =
+            "Failed to connect to Firebase. Check your connection or database rules.";
+        } finally {
+          modalSubmitBtn.disabled = false;
+        }
+      });
 
-                if (!meta) {
-                    const password = joinSelectedPrivacy === "private" ? modalPasswordInput.value : "";
-                    if (joinSelectedPrivacy === "private" && !password) {
-                        modalError.textContent = "Please set a password for your private room.";
-                        return;
-                    }
-                    meta = {
-                        visibility: joinSelectedPrivacy,
-                        password,
-                        hostId: userId,
-                        createdAt: Date.now()
-                    };
-                    await set(metaRef, meta);
-                    roomMeta = meta;
-                } else if (meta.visibility === "private") {
-                    modalHostPrivacyGroup.classList.add("hidden");
-                    modalPasswordLabel.textContent = "Room Password";
-                    modalPasswordInput.placeholder = "Enter session password";
-                    const typedPw = modalPasswordInput.value;
-                    if (!typedPw || typedPw !== meta.password) {
-                        modalPasswordGroup.classList.remove("hidden");
-                        modalPasswordInput.required = true;
-                        modalError.textContent = "Incorrect password for this private room.";
-                        return;
-                    }
-                    roomMeta = meta;
-                } else {
-                    modalHostPrivacyGroup.classList.add("hidden");
-                    modalPasswordGroup.classList.add("hidden");
-                    roomMeta = meta;
-                    if (!roomMeta.hostId) {
-                        await update(metaRef, { hostId: userId });
-                        roomMeta.hostId = userId;
-                    }
-                }
+      function setPrivacyUI(mode) {
+        selectedPrivacy = mode;
+        visPublicBtn.classList.toggle("active", mode === "public");
+        visPrivateBtn.classList.toggle("active", mode === "private");
+        if (mode === "private") {
+          newRoomPasswordGroup.classList.remove("hidden");
+          newRoomPasswordInput.required = true;
+        } else {
+          newRoomPasswordGroup.classList.add("hidden");
+          newRoomPasswordInput.required = false;
+          newRoomPasswordInput.value = "";
+        }
+      }
 
-                userName = entered;
-                localStorage.setItem("studyroom_name", userName);
-                nameModal.classList.add("hidden");
-                joinRoom(currentRoom);
-            } catch (err) {
-                modalError.textContent = "Failed to connect to Firebase. Check your connection or database rules.";
-            } finally {
-                modalSubmitBtn.disabled = false;
-            }
-        });
+      visPublicBtn.addEventListener("click", () => setPrivacyUI("public"));
+      visPrivateBtn.addEventListener("click", () => setPrivacyUI("private"));
 
-        function setPrivacyUI(mode) {
-            selectedPrivacy = mode;
-            visPublicBtn.classList.toggle("active", mode === "public");
-            visPrivateBtn.classList.toggle("active", mode === "private");
-            if (mode === "private") {
-                newRoomPasswordGroup.classList.remove("hidden");
-                newRoomPasswordInput.required = true;
-            } else {
-                newRoomPasswordGroup.classList.add("hidden");
-                newRoomPasswordInput.required = false;
-                newRoomPasswordInput.value = "";
-            }
+      newRoomBtn.addEventListener("click", () => {
+        createModalError.textContent = "";
+        newRoomCodeInput.value = generateRoomCode();
+        setPrivacyUI("public");
+        createSessionModal.classList.remove("hidden");
+      });
+
+      cancelCreateBtn.addEventListener("click", () => {
+        createSessionModal.classList.add("hidden");
+      });
+
+      kickedNewRoomBtn.addEventListener("click", () => {
+        const code = generateRoomCode();
+        window.location.hash = `room=${code}`;
+        location.reload();
+      });
+
+      createSessionForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        createModalError.textContent = "";
+
+        const code = newRoomCodeInput.value
+          .trim()
+          .toUpperCase()
+          .replace(/[^A-Z0-9_-]/g, "");
+        if (!code) {
+          createModalError.textContent =
+            "Please enter a valid room code (letters, numbers, - or _).";
+          return;
         }
 
-        visPublicBtn.addEventListener("click", () => setPrivacyUI("public"));
-        visPrivateBtn.addEventListener("click", () => setPrivacyUI("private"));
+        const password =
+          selectedPrivacy === "private" ? newRoomPasswordInput.value : "";
+        if (selectedPrivacy === "private" && !password) {
+          createModalError.textContent =
+            "Please set a password for your private room.";
+          return;
+        }
 
-        newRoomBtn.addEventListener("click", () => {
-            createModalError.textContent = "";
-            newRoomCodeInput.value = generateRoomCode();
-            setPrivacyUI("public");
-            createSessionModal.classList.remove("hidden");
+        createSubmitBtn.disabled = true;
+        try {
+          const existingPresence = await get(ref(db, `rooms/${code}/presence`));
+          if (existingPresence.exists() && code !== currentRoom) {
+            createModalError.textContent =
+              "That room code is already active. Pick a different code.";
+            return;
+          }
+
+          const meta = {
+            visibility: selectedPrivacy,
+            password,
+            hostId: userId,
+            createdAt: Date.now(),
+          };
+
+          await remove(ref(db, `rooms/${code}/kicked`));
+          await set(ref(db, `rooms/${code}/meta`), meta);
+          roomMeta = meta;
+          createSessionModal.classList.add("hidden");
+          joinRoom(code);
+        } catch (err) {
+          createModalError.textContent =
+            "Could not create room. Check your connection or Firebase rules.";
+        } finally {
+          createSubmitBtn.disabled = false;
+        }
+      });
+
+      statusSelect.addEventListener("change", () => {
+        sessionStorage.setItem("studyroom_status", statusSelect.value);
+        updatePresence();
+      });
+
+      copyBtn.addEventListener("click", () => {
+        navigator.clipboard
+          .writeText(window.location.href)
+          .then(() => {
+            copyBtn.textContent = "Copied!";
+            setTimeout(() => (copyBtn.textContent = "Copy Invite"), 1500);
+          })
+          .catch(() => {
+            copyBtn.textContent = "Copy failed";
+            setTimeout(() => (copyBtn.textContent = "Copy Invite"), 1500);
+          });
+      });
+
+      startPauseBtn.addEventListener("click", () => {
+        if (!isHost() || isKicked) return;
+        const timerRef = ref(db, `rooms/${currentRoom}/timer`);
+        const dur = Math.max(1, Number(timerState.duration) || 1500);
+        const rem = Math.max(0, Number(timerState.remaining) || 0);
+
+        if (timerState.running && timerState.endTime) {
+          const remaining = Math.max(
+            0,
+            Math.round((timerState.endTime - Date.now()) / 1000),
+          );
+          set(timerRef, {
+            ...timerState,
+            duration: dur,
+            running: false,
+            remaining,
+            endTime: null,
+          });
+        } else {
+          const base = rem > 0 ? rem : dur;
+          wasRunningLocally = true;
+          const endTime = Date.now() + base * 1000;
+          set(timerRef, {
+            ...timerState,
+            duration: dur,
+            remaining: base,
+            running: true,
+            endTime,
+          });
+        }
+      });
+
+      resetBtn.addEventListener("click", () => {
+        if (!isHost() || isKicked) return;
+        const dur = Math.max(1, Number(timerState.duration) || 1500);
+        wasRunningLocally = false;
+        set(ref(db, `rooms/${currentRoom}/timer`), {
+          ...timerState,
+          duration: dur,
+          running: false,
+          remaining: dur,
+          endTime: null,
         });
+      });
 
-        cancelCreateBtn.addEventListener("click", () => {
-            createSessionModal.classList.add("hidden");
+      document.querySelectorAll(".preset-btn").forEach((btn) => {
+        btn.addEventListener("click", () =>
+          setRoomTimer(btn.dataset.mins, btn.dataset.label),
+        );
+      });
+
+      customTimerForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const mins = Math.round(Number(customMinsInput.value));
+        if (!mins || mins < 1 || mins > 240) {
+          customMinsInput.value = "25";
+          return;
+        }
+        const mode = customModeSelect.value;
+        const sub =
+          customSubState[mode] || (mode === "Break" ? "Short" : "Focus");
+        setRoomTimer(mins, `${mode} · ${sub}`);
+      });
+
+      myTaskForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (isKicked) return;
+        const text = myTaskInput.value.trim();
+        if (!text || !userName) return;
+        push(ref(db, `rooms/${currentRoom}/tasks`), {
+          text,
+          ownerId: userId,
+          ownerName: userName,
+          priority: myTaskPriority.value,
+          done: false,
+          createdAt: Date.now(),
         });
+        myTaskInput.value = "";
+      });
 
-        kickedNewRoomBtn.addEventListener("click", () => {
-            const code = generateRoomCode();
-            window.location.hash = `room=${code}`;
-            location.reload();
+      clearDoneBtn.addEventListener("click", () => {
+        if (isKicked) return;
+        myCompletedIds.forEach((id) => {
+          remove(ref(db, `rooms/${currentRoom}/tasks/${id}`));
         });
+      });
 
-        createSessionForm.addEventListener("submit", async (e) => {
-            e.preventDefault();
-            createModalError.textContent = "";
+      chatInput.addEventListener("input", () => {
+        if (!userName || isKicked) return;
+        if (typingDisconnectRef) {
+          typingDisconnectRef.cancel().catch(() => {});
+          typingDisconnectRef = null;
+        }
+        const tRef = ref(db, `rooms/${currentRoom}/typing/${userId}`);
+        set(tRef, { name: userName, isTyping: true, ts: Date.now() });
+        typingDisconnectRef = onDisconnect(tRef);
+        typingDisconnectRef.remove();
+        clearTimeout(typingTimeout);
+        typingTimeout = setTimeout(() => {
+          set(tRef, { name: userName, isTyping: false, ts: Date.now() });
+        }, 1500);
+      });
 
-            const code = newRoomCodeInput.value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, "");
-            if (!code) {
-                createModalError.textContent = "Please enter a valid room code (letters, numbers, - or _).";
-                return;
-            }
-
-            const password = selectedPrivacy === "private" ? newRoomPasswordInput.value : "";
-            if (selectedPrivacy === "private" && !password) {
-                createModalError.textContent = "Please set a password for your private room.";
-                return;
-            }
-
-            createSubmitBtn.disabled = true;
-            try {
-                const existingPresence = await get(ref(db, `rooms/${code}/presence`));
-                if (existingPresence.exists() && code !== currentRoom) {
-                    createModalError.textContent = "That room code is already active. Pick a different code.";
-                    return;
-                }
-
-                const meta = {
-                    visibility: selectedPrivacy,
-                    password,
-                    hostId: userId,
-                    createdAt: Date.now()
-                };
-
-                await remove(ref(db, `rooms/${code}/kicked`));
-                await set(ref(db, `rooms/${code}/meta`), meta);
-                roomMeta = meta;
-                createSessionModal.classList.add("hidden");
-                joinRoom(code);
-            } catch (err) {
-                createModalError.textContent = "Could not create room. Check your connection or Firebase rules.";
-            } finally {
-                createSubmitBtn.disabled = false;
-            }
+      chatForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (isKicked) return;
+        const text = chatInput.value.trim();
+        if (!text || !userName) return;
+        push(ref(db, `rooms/${currentRoom}/messages`), {
+          uid: userId,
+          name: userName,
+          text,
+          ts: Date.now(),
         });
-
-        statusSelect.addEventListener("change", () => {
-            sessionStorage.setItem("studyroom_status", statusSelect.value);
-            updatePresence();
+        chatInput.value = "";
+        clearTimeout(typingTimeout);
+        set(ref(db, `rooms/${currentRoom}/typing/${userId}`), {
+          name: userName,
+          isTyping: false,
+          ts: Date.now(),
         });
+      });
 
-        copyBtn.addEventListener("click", () => {
-            navigator.clipboard.writeText(window.location.href)
-                .then(() => {
-                    copyBtn.textContent = "Copied!";
-                    setTimeout(() => (copyBtn.textContent = "Copy Invite"), 1500);
-                })
-                .catch(() => {
-                    copyBtn.textContent = "Copy failed";
-                    setTimeout(() => (copyBtn.textContent = "Copy Invite"), 1500);
-                });
+      document.querySelectorAll(".react-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (!userName || isKicked) return;
+          push(ref(db, `rooms/${currentRoom}/reactions`), {
+            emoji: btn.dataset.emoji,
+            uid: userId,
+            ts: Date.now(),
+          });
         });
+      });
 
-        startPauseBtn.addEventListener("click", () => {
-            if (!isHost() || isKicked) return;
-            const timerRef = ref(db, `rooms/${currentRoom}/timer`);
-            const dur = Math.max(1, Number(timerState.duration) || 1500);
-            const rem = Math.max(0, Number(timerState.remaining) || 0);
-
-            if (timerState.running && timerState.endTime) {
-                const remaining = Math.max(0, Math.round((timerState.endTime - Date.now()) / 1000));
-                set(timerRef, { ...timerState, duration: dur, running: false, remaining, endTime: null });
-            } else {
-                const base = rem > 0 ? rem : dur;
-                lastTimerChimedFor = null;
-                wasRunningLocally = true;
-                const endTime = Date.now() + base * 1000;
-                set(timerRef, { ...timerState, duration: dur, remaining: base, running: true, endTime });
-            }
-        });
-
-        resetBtn.addEventListener("click", () => {
-            if (!isHost() || isKicked) return;
-            const dur = Math.max(1, Number(timerState.duration) || 1500);
-            lastTimerChimedFor = null;
-            wasRunningLocally = false;
-            set(ref(db, `rooms/${currentRoom}/timer`), {
-                ...timerState,
-                duration: dur,
-                running: false,
-                remaining: dur,
-                endTime: null
-            });
-        });
-
-        document.querySelectorAll(".preset-btn").forEach((btn) => {
-            btn.addEventListener("click", () => setRoomTimer(btn.dataset.mins, btn.dataset.label));
-        });
-
-        customTimerForm.addEventListener("submit", (e) => {
-            e.preventDefault();
-            const mins = Math.round(Number(customMinsInput.value));
-            if (!mins || mins < 1 || mins > 240) {
-                customMinsInput.value = "25";
-                return;
-            }
-            setRoomTimer(mins, customModeSelect.value);
-        });
-
-        myTaskForm.addEventListener("submit", (e) => {
-            e.preventDefault();
-            if (isKicked) return;
-            const text = myTaskInput.value.trim();
-            if (!text || !userName) return;
-            push(ref(db, `rooms/${currentRoom}/tasks`), {
-                text,
-                ownerId: userId,
-                ownerName: userName,
-                priority: myTaskPriority.value,
-                done: false,
-                createdAt: Date.now()
-            });
-            myTaskInput.value = "";
-        });
-
-        clearDoneBtn.addEventListener("click", () => {
-            if (isKicked) return;
-            myCompletedIds.forEach((id) => {
-                remove(ref(db, `rooms/${currentRoom}/tasks/${id}`));
-            });
-        });
-
-        chatInput.addEventListener("input", () => {
-            if (!userName || isKicked) return;
-            if (typingDisconnectRef) {
-                typingDisconnectRef.cancel().catch(() => { });
-                typingDisconnectRef = null;
-            }
-            const tRef = ref(db, `rooms/${currentRoom}/typing/${userId}`);
-            set(tRef, { name: userName, isTyping: true, ts: Date.now() });
-            typingDisconnectRef = onDisconnect(tRef);
-            typingDisconnectRef.remove();
-            clearTimeout(typingTimeout);
-            typingTimeout = setTimeout(() => {
-                set(tRef, { name: userName, isTyping: false, ts: Date.now() });
-            }, 1500);
-        });
-
-        chatForm.addEventListener("submit", (e) => {
-            e.preventDefault();
-            if (isKicked) return;
-            const text = chatInput.value.trim();
-            if (!text || !userName) return;
-            push(ref(db, `rooms/${currentRoom}/messages`), {
-                uid: userId,
-                name: userName,
-                text,
-                ts: Date.now()
-            });
-            chatInput.value = "";
-            clearTimeout(typingTimeout);
-            set(ref(db, `rooms/${currentRoom}/typing/${userId}`), { name: userName, isTyping: false, ts: Date.now() });
-        });
-
-        document.querySelectorAll(".react-btn").forEach((btn) => {
-            btn.addEventListener("click", () => {
-                if (!userName || isKicked) return;
-                push(ref(db, `rooms/${currentRoom}/reactions`), {
-                    emoji: btn.dataset.emoji,
-                    uid: userId,
-                    ts: Date.now()
-                });
-            });
-        });
-
-        setInterval(() => {
-            if (isKicked) return;
-            if (timerState.running) renderTimer();
-            if (typingIndicator.textContent) renderTypingIndicator();
-        }, 1000);
+      setInterval(() => {
+        if (isKicked) return;
+        if (timerState.running) renderTimer();
+        if (typingIndicator.textContent) renderTypingIndicator();
+      }, 1000);
     </script>
-</body>
-
+  </body>
 </html>
