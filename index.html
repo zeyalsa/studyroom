@@ -492,6 +492,10 @@
         line-height: 1.1;
       }
 
+      .timer-display.has-hours {
+        font-size: 2.05rem;
+      }
+
       .timer-mode {
         color: var(--muted);
         font-size: 0.78rem;
@@ -560,9 +564,9 @@
       }
 
       .custom-timer-row input[type="number"] {
-        width: 72px;
+        width: 56px;
         background: var(--panel);
-        padding: 7px 8px;
+        padding: 7px 6px;
       }
 
       .custom-timer-row select {
@@ -1111,14 +1115,23 @@
             <form id="customTimerForm" class="custom-timer-form">
               <div class="custom-timer-row">
                 <input
+                  id="customHoursInput"
+                  type="number"
+                  min="0"
+                  max="12"
+                  step="1"
+                  value="0"
+                  placeholder="Hr"
+                  title="Hours" />
+                <input
                   id="customMinsInput"
                   type="number"
-                  min="1"
-                  max="240"
+                  min="0"
+                  max="59"
                   step="1"
                   value="35"
                   placeholder="Min"
-                  required />
+                  title="Minutes" />
                 <select id="customModeSelect">
                   <option value="Studying">Studying</option>
                   <option value="Break">Break</option>
@@ -1367,6 +1380,7 @@
       const startPauseBtn = document.getElementById("startPauseBtn");
       const resetBtn = document.getElementById("resetBtn");
       const customTimerForm = document.getElementById("customTimerForm");
+      const customHoursInput = document.getElementById("customHoursInput");
       const customMinsInput = document.getElementById("customMinsInput");
       const customModeSelect = document.getElementById("customModeSelect");
       const customStudySubToggle = document.getElementById(
@@ -1644,9 +1658,10 @@
 
       function formatTime(sec) {
         const s = Math.max(0, Math.floor(Number(sec) || 0));
-        const m = String(Math.floor(s / 60)).padStart(2, "0");
+        const h = Math.floor(s / 3600);
+        const m = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
         const rem = String(s % 60).padStart(2, "0");
-        return `${m}:${rem}`;
+        return h > 0 ? `${h}:${m}:${rem}` : `${m}:${rem}`;
       }
 
       function renderTimer() {
@@ -1681,6 +1696,7 @@
         const label = timerState.label || "Studying · Focus";
 
         timerDisplay.textContent = formatted;
+        timerDisplay.classList.toggle("has-hours", left >= 3600);
         timerMode.textContent = label;
         startPauseBtn.textContent = timerState.running ? "Pause" : "Start";
 
@@ -1701,7 +1717,7 @@
       function setRoomTimer(mins, label) {
         if (!isHost() || isKicked) return;
         const cleanMins = Math.round(
-          Math.max(1, Math.min(240, Number(mins) || 25)),
+          Math.max(1, Math.min(720, Number(mins) || 25)),
         );
         const secs = cleanMins * 60;
         wasRunningLocally = false;
@@ -2291,15 +2307,24 @@
 
       customTimerForm.addEventListener("submit", (e) => {
         e.preventDefault();
-        const mins = Math.round(Number(customMinsInput.value));
-        if (!mins || mins < 1 || mins > 240) {
+        const hrs = Math.max(
+          0,
+          Math.min(12, Math.round(Number(customHoursInput.value) || 0)),
+        );
+        const mins = Math.max(
+          0,
+          Math.min(59, Math.round(Number(customMinsInput.value) || 0)),
+        );
+        const totalMins = hrs * 60 + mins;
+        if (totalMins < 1) {
+          customHoursInput.value = "0";
           customMinsInput.value = "25";
           return;
         }
         const mode = customModeSelect.value;
         const sub =
           customSubState[mode] || (mode === "Break" ? "Short" : "Focus");
-        setRoomTimer(mins, `${mode} · ${sub}`);
+        setRoomTimer(totalMins, `${mode} · ${sub}`);
       });
 
       myTaskForm.addEventListener("submit", (e) => {
