@@ -7,7 +7,7 @@
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%237c9cff'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23ffffff' stroke-width='4.5'/%3E%3Cpath d='M32 22v11l7 5' fill='none' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%238aa4ff'/%3E%3Cstop offset='100%25' stop-color='%23c084fc'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23ffffff' stroke-width='4.5'/%3E%3Cpath d='M32 22v11l7 5' fill='none' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -16,79 +16,97 @@
     <style>
       :root,
       [data-theme="glass"] {
-        --bg-base: #0b0d14;
-        --glow-1: rgba(99, 102, 241, 0.22);
-        --glow-2: rgba(56, 189, 248, 0.14);
-        --glow-3: rgba(168, 85, 247, 0.15);
-        --panel: rgba(20, 24, 36, 0.62);
-        --panel-2: rgba(30, 36, 54, 0.58);
-        --panel-solid: #181c29;
-        --text: #eef1f7;
-        --muted: #98a2b8;
-        --accent: #7c9cff;
-        --accent-hover: #6588f8;
-        --accent-text: #0b0d14;
-        --study-color: #7c9cff;
+        --bg-base: #090b12;
+        --glow-1: rgba(124, 156, 255, 0.24);
+        --glow-2: rgba(232, 121, 249, 0.16);
+        --glow-3: rgba(56, 189, 248, 0.16);
+        --panel: rgba(19, 23, 37, 0.62);
+        --panel-2: rgba(29, 35, 56, 0.56);
+        --panel-solid: #161a28;
+        --text: #f1f4fa;
+        --muted: #98a4be;
+        --accent: #8aa4ff;
+        --accent-2: #c084fc;
+        --accent-hover: #7492ff;
+        --accent-text: #090b12;
+        --study-color: #8aa4ff;
         --break-color: #fbbf24;
         --success: #4ade80;
         --warn: #fbbf24;
-        --danger: #f87171;
+        --danger: #fb7185;
         --border: rgba(255, 255, 255, 0.09);
-        --border-strong: rgba(255, 255, 255, 0.16);
-        --shadow: 0 18px 48px rgba(0, 0, 0, 0.42);
-        --radius: 18px;
+        --border-strong: rgba(255, 255, 255, 0.17);
+        --highlight: inset 0 1px 0 rgba(255, 255, 255, 0.11);
+        --shadow: 0 22px 54px rgba(0, 0, 0, 0.45);
+        --radius: 20px;
       }
 
       [data-theme="espresso"] {
-        --bg-base: #14100d;
-        --glow-1: rgba(217, 119, 6, 0.16);
-        --glow-2: rgba(180, 83, 9, 0.12);
-        --glow-3: rgba(120, 53, 15, 0.2);
-        --panel: rgba(30, 23, 19, 0.72);
-        --panel-2: rgba(45, 35, 28, 0.65);
-        --panel-solid: #241b16;
-        --text: #f5ece3;
-        --muted: #b5a191;
-        --accent: #e0a458;
-        --accent-hover: #cc9046;
-        --accent-text: #14100d;
-        --study-color: #e0a458;
+        --bg-base: #130e0b;
+        --glow-1: rgba(245, 158, 11, 0.18);
+        --glow-2: rgba(244, 114, 182, 0.11);
+        --glow-3: rgba(180, 83, 9, 0.2);
+        --panel: rgba(31, 23, 19, 0.72);
+        --panel-2: rgba(46, 35, 28, 0.65);
+        --panel-solid: #231a15;
+        --text: #f7efe7;
+        --muted: #bba696;
+        --accent: #e5aa60;
+        --accent-2: #f4a261;
+        --accent-hover: #d4964b;
+        --accent-text: #130e0b;
+        --study-color: #e5aa60;
         --break-color: #86efac;
         --success: #86efac;
         --warn: #fbbf24;
-        --danger: #f87171;
+        --danger: #fb7185;
         --border: rgba(255, 232, 210, 0.1);
-        --border-strong: rgba(255, 232, 210, 0.18);
-        --shadow: 0 18px 48px rgba(0, 0, 0, 0.5);
+        --border-strong: rgba(255, 232, 210, 0.19);
+        --highlight: inset 0 1px 0 rgba(255, 236, 218, 0.1);
+        --shadow: 0 22px 54px rgba(0, 0, 0, 0.52);
       }
 
       [data-theme="light"] {
-        --bg-base: #f2f4f9;
-        --glow-1: rgba(99, 102, 241, 0.14);
-        --glow-2: rgba(56, 189, 248, 0.12);
-        --glow-3: rgba(236, 72, 153, 0.08);
-        --panel: rgba(255, 255, 255, 0.8);
-        --panel-2: rgba(241, 245, 252, 0.9);
+        --bg-base: #f3f5fb;
+        --glow-1: rgba(124, 156, 255, 0.18);
+        --glow-2: rgba(232, 121, 249, 0.12);
+        --glow-3: rgba(56, 189, 248, 0.13);
+        --panel: rgba(255, 255, 255, 0.78);
+        --panel-2: rgba(242, 246, 254, 0.88);
         --panel-solid: #ffffff;
         --text: #151926;
-        --muted: #5d667a;
-        --accent: #4f6ef7;
-        --accent-hover: #3d5be0;
+        --muted: #5d667c;
+        --accent: #5b74f9;
+        --accent-2: #a855f7;
+        --accent-hover: #4660eb;
         --accent-text: #ffffff;
-        --study-color: #4f6ef7;
+        --study-color: #5b74f9;
         --break-color: #d97706;
         --success: #16a34a;
         --warn: #d97706;
-        --danger: #dc2626;
-        --border: rgba(15, 23, 42, 0.1);
-        --border-strong: rgba(15, 23, 42, 0.18);
-        --shadow: 0 14px 36px rgba(15, 23, 42, 0.08);
+        --danger: #e11d48;
+        --border: rgba(15, 23, 42, 0.08);
+        --border-strong: rgba(15, 23, 42, 0.16);
+        --highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+        --shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
       }
 
       * {
         box-sizing: border-box;
         margin: 0;
         padding: 0;
+      }
+
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--border-strong);
+        border-radius: 999px;
       }
 
       body {
@@ -116,11 +134,11 @@
         z-index: -1;
         pointer-events: none;
         background:
-          radial-gradient(circle at 18% 22%, var(--glow-1), transparent 40%),
-          radial-gradient(circle at 82% 28%, var(--glow-2), transparent 42%),
-          radial-gradient(circle at 50% 82%, var(--glow-3), transparent 45%);
-        filter: blur(40px);
-        animation: drift 22s ease-in-out infinite alternate;
+          radial-gradient(circle at 16% 20%, var(--glow-1), transparent 42%),
+          radial-gradient(circle at 84% 24%, var(--glow-2), transparent 42%),
+          radial-gradient(circle at 50% 84%, var(--glow-3), transparent 46%);
+        filter: blur(44px);
+        animation: drift 24s ease-in-out infinite alternate;
       }
 
       @keyframes drift {
@@ -128,7 +146,7 @@
           transform: translate(0, 0) scale(1);
         }
         50% {
-          transform: translate(3%, -2%) scale(1.04);
+          transform: translate(3%, -2%) scale(1.05);
         }
         100% {
           transform: translate(-2%, 3%) scale(1.02);
@@ -138,7 +156,7 @@
       @keyframes fadeSlideIn {
         from {
           opacity: 0;
-          transform: translateY(6px);
+          transform: translateY(7px);
         }
         to {
           opacity: 1;
@@ -163,11 +181,11 @@
         }
         15% {
           opacity: 1;
-          transform: translateY(-24px) scale(1.15);
+          transform: translateY(-24px) scale(1.18);
         }
         100% {
           opacity: 0;
-          transform: translateY(-210px) scale(0.95);
+          transform: translateY(-220px) scale(0.95);
         }
       }
 
@@ -182,16 +200,16 @@
       .floating-emoji {
         position: absolute;
         bottom: 40px;
-        font-size: 2rem;
+        font-size: 2.1rem;
         animation: floatUp 2.2s ease-out forwards;
-        filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
+        filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.35));
       }
 
       .modal-overlay {
         position: fixed;
         inset: 0;
         background: rgba(6, 8, 14, 0.72);
-        backdrop-filter: blur(10px);
+        backdrop-filter: blur(12px);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -213,7 +231,7 @@
         display: flex;
         flex-direction: column;
         gap: 14px;
-        box-shadow: var(--shadow);
+        box-shadow: var(--shadow), var(--highlight);
         animation: fadeSlideIn 0.25s ease;
       }
 
@@ -250,7 +268,7 @@
         padding: 9px 10px;
       }
       .visibility-toggle button.active {
-        background: rgba(124, 156, 255, 0.18);
+        background: rgba(138, 164, 255, 0.18);
         border-color: var(--accent);
         color: var(--text);
       }
@@ -268,10 +286,10 @@
 
       header {
         background: var(--panel);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
         border-bottom: 1px solid var(--border);
-        padding: 12px 22px;
+        padding: 12px 24px;
         display: flex;
         flex-wrap: wrap;
         align-items: center;
@@ -284,11 +302,15 @@
 
       .brand {
         font-weight: 700;
-        font-size: 1.08rem;
-        letter-spacing: -0.02em;
+        font-size: 1.12rem;
+        letter-spacing: -0.025em;
         display: flex;
         align-items: center;
         gap: 9px;
+        background: linear-gradient(120deg, var(--text), var(--accent));
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
       }
 
       .dot {
@@ -298,9 +320,11 @@
         background: var(--warn);
         display: inline-block;
         transition: background 0.3s;
+        flex-shrink: 0;
       }
       .dot.connected {
         background: var(--success);
+        box-shadow: 0 0 10px rgba(74, 222, 128, 0.65);
       }
 
       .controls {
@@ -315,19 +339,19 @@
       button {
         font-family: inherit;
         font-size: 0.88rem;
-        border-radius: 10px;
+        border-radius: 12px;
         border: 1px solid var(--border);
         background: var(--panel-2);
         color: var(--text);
-        padding: 8px 11px;
-        transition: all 0.18s ease;
+        padding: 8px 12px;
+        transition: all 0.2s ease;
       }
 
       input:focus,
       select:focus {
         outline: none;
         border-color: var(--accent);
-        box-shadow: 0 0 0 3px rgba(124, 156, 255, 0.2);
+        box-shadow: 0 0 0 3px rgba(138, 164, 255, 0.22);
       }
 
       button {
@@ -340,22 +364,24 @@
       }
 
       button.primary {
-        background: var(--accent);
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
         color: var(--accent-text);
         border: none;
+        box-shadow: 0 6px 18px rgba(138, 164, 255, 0.24);
       }
       button.primary:hover:not(:disabled) {
-        background: var(--accent-hover);
+        filter: brightness(1.06);
         transform: translateY(-1px);
       }
 
       button.ghost:hover:not(:disabled) {
         background: rgba(255, 255, 255, 0.08);
         border-color: var(--border-strong);
+        transform: translateY(-1px);
       }
 
       [data-theme="light"] button.ghost:hover:not(:disabled) {
-        background: rgba(15, 23, 42, 0.06);
+        background: rgba(15, 23, 42, 0.05);
       }
 
       button.icon-btn {
@@ -366,49 +392,49 @@
 
       button.danger-ghost {
         background: transparent;
-        border: 1px solid rgba(248, 113, 113, 0.35);
+        border: 1px solid rgba(251, 113, 133, 0.35);
         color: var(--danger);
         padding: 3px 8px;
         font-size: 0.72rem;
         border-radius: 999px;
       }
       button.danger-ghost:hover:not(:disabled) {
-        background: rgba(248, 113, 113, 0.16);
+        background: rgba(251, 113, 133, 0.16);
       }
 
       button.host-ghost {
         background: transparent;
-        border: 1px solid rgba(124, 156, 255, 0.38);
+        border: 1px solid rgba(138, 164, 255, 0.38);
         color: var(--accent);
         padding: 3px 8px;
         font-size: 0.72rem;
         border-radius: 999px;
       }
       button.host-ghost:hover:not(:disabled) {
-        background: rgba(124, 156, 255, 0.16);
+        background: rgba(138, 164, 255, 0.16);
       }
 
       button.logout-btn {
         background: transparent;
-        border: 1px solid rgba(248, 113, 113, 0.35);
+        border: 1px solid rgba(251, 113, 133, 0.35);
         color: var(--danger);
       }
       button.logout-btn:hover:not(:disabled) {
-        background: rgba(248, 113, 113, 0.14);
+        background: rgba(251, 113, 133, 0.14);
       }
 
       main {
         flex: 1;
         display: grid;
-        grid-template-columns: 0.96fr 1.56fr 0.96fr;
-        gap: 18px;
-        padding: 20px 22px;
-        max-width: 1520px;
+        grid-template-columns: 0.94fr 1.62fr 0.94fr;
+        gap: 20px;
+        padding: 22px 24px;
+        max-width: 1560px;
         width: 100%;
         margin: 0 auto;
       }
 
-      @media (max-width: 1080px) {
+      @media (max-width: 1100px) {
         main {
           grid-template-columns: 1fr;
         }
@@ -416,16 +442,16 @@
 
       .card {
         background: var(--panel);
-        backdrop-filter: blur(16px);
-        -webkit-backdrop-filter: blur(16px);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
         border: 1px solid var(--border);
         border-radius: var(--radius);
-        padding: 18px;
+        padding: 20px;
         display: flex;
         flex-direction: column;
-        gap: 14px;
-        min-height: 460px;
-        box-shadow: var(--shadow);
+        gap: 15px;
+        min-height: 470px;
+        box-shadow: var(--shadow), var(--highlight);
       }
 
       .card h2 {
@@ -448,8 +474,8 @@
 
       .timer-ring-wrap {
         position: relative;
-        width: 210px;
-        height: 210px;
+        width: 214px;
+        height: 214px;
         margin: 4px auto 2px;
         display: flex;
         align-items: center;
@@ -460,6 +486,7 @@
         position: absolute;
         inset: 0;
         transform: rotate(-90deg);
+        filter: drop-shadow(0 0 14px rgba(138, 164, 255, 0.25));
       }
 
       .ring-bg {
@@ -514,8 +541,8 @@
         text-align: center;
         font-size: 0.78rem;
         color: var(--muted);
-        padding: 6px 10px;
-        border-radius: 10px;
+        padding: 8px 12px;
+        border-radius: 12px;
         background: var(--panel-2);
         border: 1px dashed var(--border-strong);
       }
@@ -523,18 +550,18 @@
       .preset-group {
         background: var(--panel-2);
         border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 10px;
+        border-radius: 14px;
+        padding: 11px;
         display: flex;
         flex-direction: column;
         gap: 8px;
       }
 
       .preset-group-label {
-        font-size: 0.72rem;
+        font-size: 0.71rem;
         font-weight: 600;
         text-transform: uppercase;
-        letter-spacing: 0.06em;
+        letter-spacing: 0.07em;
         color: var(--muted);
       }
 
@@ -596,7 +623,7 @@
       }
 
       .custom-sub-toggle button.active {
-        background: rgba(124, 156, 255, 0.18);
+        background: rgba(138, 164, 255, 0.18);
         border-color: var(--accent);
         color: var(--text);
       }
@@ -618,7 +645,7 @@
         flex-wrap: wrap;
         background: var(--panel-2);
         padding: 8px 11px;
-        border-radius: 10px;
+        border-radius: 12px;
         font-size: 0.86rem;
         border: 1px solid var(--border);
         animation: fadeSlideIn 0.2s ease;
@@ -627,8 +654,22 @@
       .presence-name {
         display: flex;
         align-items: center;
-        gap: 7px;
+        gap: 8px;
         min-width: 0;
+      }
+
+      .avatar {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        color: var(--accent-text);
+        font-size: 0.72rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
       }
 
       .presence-dot {
@@ -656,7 +697,7 @@
       .badge {
         font-size: 0.7rem;
         font-weight: 600;
-        padding: 2px 8px;
+        padding: 3px 9px;
         border-radius: 999px;
         background: var(--border);
         color: var(--muted);
@@ -675,7 +716,7 @@
         color: var(--warn);
       }
       .badge.private {
-        background: rgba(248, 113, 113, 0.16);
+        background: rgba(251, 113, 133, 0.16);
         color: var(--danger);
       }
       .badge.public {
@@ -683,31 +724,33 @@
         color: var(--success);
       }
       .badge.host {
-        background: rgba(124, 156, 255, 0.2);
+        background: rgba(138, 164, 255, 0.2);
         color: var(--accent);
       }
 
-      .goals-split {
+      .goals-grid {
         flex: 1;
         display: grid;
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
         gap: 12px;
-      }
-      @media (max-width: 720px) {
-        .goals-split {
-          grid-template-columns: 1fr;
-        }
+        align-content: stretch;
       }
 
       .goal-pane {
         background: var(--panel-2);
         border: 1px solid var(--border);
-        border-radius: 12px;
-        padding: 13px;
+        border-radius: 15px;
+        padding: 14px;
         display: flex;
         flex-direction: column;
         gap: 10px;
         min-height: 320px;
+        box-shadow: var(--highlight);
+        animation: fadeSlideIn 0.22s ease;
+      }
+
+      .goal-pane.mine-pane {
+        border-color: rgba(138, 164, 255, 0.28);
       }
 
       .pane-header {
@@ -716,7 +759,20 @@
         align-items: center;
         font-size: 0.9rem;
         font-weight: 600;
-        gap: 6px;
+        gap: 8px;
+      }
+
+      .pane-user {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-width: 0;
+      }
+
+      .pane-user span {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
       }
 
       .progress-bar {
@@ -729,7 +785,12 @@
       .progress-fill {
         height: 100%;
         width: 0%;
-        background: linear-gradient(90deg, var(--accent), var(--success));
+        background: linear-gradient(
+          90deg,
+          var(--accent),
+          var(--accent-2),
+          var(--success)
+        );
         transition: width 0.35s ease;
       }
 
@@ -752,7 +813,8 @@
         flex-direction: column;
         gap: 8px;
         overflow-y: auto;
-        max-height: 330px;
+        max-height: 340px;
+        padding-right: 2px;
       }
 
       .task-item {
@@ -761,10 +823,15 @@
         gap: 8px;
         background: var(--panel);
         border: 1px solid var(--border);
-        padding: 9px 10px;
-        border-radius: 10px;
+        padding: 9px 11px;
+        border-radius: 11px;
         font-size: 0.87rem;
         animation: fadeSlideIn 0.2s ease;
+        transition: border-color 0.18s ease;
+      }
+
+      .task-item:hover {
+        border-color: var(--border-strong);
       }
 
       .task-item.done span.text {
@@ -775,6 +842,10 @@
         flex: 1;
         word-break: break-word;
         overflow-wrap: anywhere;
+      }
+      .task-item input[type="checkbox"] {
+        accent-color: var(--accent);
+        cursor: pointer;
       }
       .task-item input[type="checkbox"]:disabled {
         cursor: not-allowed;
@@ -790,7 +861,7 @@
         color: var(--warn);
       }
       .prio-high {
-        background: rgba(248, 113, 113, 0.18);
+        background: rgba(251, 113, 133, 0.18);
         color: var(--danger);
       }
 
@@ -807,11 +878,12 @@
 
       .clear-done-btn {
         align-self: flex-end;
-        padding: 4px 9px;
+        padding: 4px 10px;
         font-size: 0.74rem;
         background: transparent;
         color: var(--muted);
         border: 1px solid var(--border);
+        border-radius: 999px;
       }
       .clear-done-btn:hover {
         color: var(--text);
@@ -822,7 +894,7 @@
         color: var(--muted);
         font-size: 0.84rem;
         text-align: center;
-        padding: 22px 8px;
+        padding: 24px 8px;
       }
 
       .chat-box {
@@ -838,18 +910,18 @@
       .msg {
         background: var(--panel-2);
         border: 1px solid var(--border);
-        padding: 9px 11px;
-        border-radius: 12px;
+        padding: 9px 12px;
+        border-radius: 14px;
         font-size: 0.88rem;
-        line-height: 1.4;
+        line-height: 1.42;
         word-break: break-word;
         overflow-wrap: anywhere;
         animation: fadeSlideIn 0.2s ease;
       }
 
       .msg.mine {
-        background: rgba(124, 156, 255, 0.16);
-        border-color: rgba(124, 156, 255, 0.3);
+        background: rgba(138, 164, 255, 0.16);
+        border-color: rgba(138, 164, 255, 0.32);
       }
 
       .msg-meta {
@@ -884,10 +956,10 @@
         padding: 4px 8px;
         font-size: 0.95rem;
         background: var(--panel-2);
-        border-radius: 8px;
+        border-radius: 10px;
       }
       .reactions button:hover {
-        transform: scale(1.12);
+        transform: scale(1.14);
       }
 
       .hidden {
@@ -899,7 +971,6 @@
     <div class="ambient-bg"></div>
     <div id="reactionLayer" class="reaction-layer"></div>
 
-    <!-- Join / Host First-Entry Modal -->
     <div id="nameModal" class="modal-overlay">
       <form id="nameModalForm" class="modal-card">
         <h2>Welcome to StudyRoom</h2>
@@ -943,7 +1014,6 @@
       </form>
     </div>
 
-    <!-- Create New Session Modal -->
     <div id="createSessionModal" class="modal-overlay hidden">
       <form id="createSessionForm" class="modal-card">
         <h2>Create New Session</h2>
@@ -984,7 +1054,6 @@
       </form>
     </div>
 
-    <!-- Kicked Notice Modal -->
     <div id="kickedModal" class="modal-overlay hidden">
       <div class="modal-card">
         <h2>Removed from Session</h2>
@@ -1032,11 +1101,17 @@
     </header>
 
     <main>
-      <!-- Timer & Presence -->
       <section class="card">
         <h2>
           Shared Timer
           <span class="room-badges">
+            <button
+              type="button"
+              id="chimeToggleBtn"
+              class="icon-btn ghost"
+              title="Toggle timer finish chime">
+              🔔
+            </button>
             <span id="roomVisibilityBadge" class="badge public">Public</span>
             <span id="roomBadge" class="badge">ROOM</span>
           </span>
@@ -1138,7 +1213,6 @@
                 </select>
                 <button type="submit" class="primary">Set</button>
               </div>
-              <!-- Studying sub-options -->
               <div id="customStudySubToggle" class="custom-sub-toggle">
                 <button
                   type="button"
@@ -1155,7 +1229,6 @@
                   Deep
                 </button>
               </div>
-              <!-- Break sub-options -->
               <div id="customBreakSubToggle" class="custom-sub-toggle hidden">
                 <button
                   type="button"
@@ -1188,17 +1261,19 @@
         </div>
       </section>
 
-      <!-- Split Goals -->
       <section class="card">
         <h2>
           Session Goals
-          <span class="badge">Only you can edit yours</span>
+          <span id="goalsCountBadge" class="badge">1 list</span>
         </h2>
 
-        <div class="goals-split">
-          <div class="goal-pane">
+        <div id="goalsGrid" class="goals-grid">
+          <div id="myGoalPane" class="goal-pane mine-pane">
             <div class="pane-header">
-              <span id="myGoalsTitle">My Goals</span>
+              <div class="pane-user">
+                <span id="myAvatar" class="avatar">U</span>
+                <span id="myGoalsTitle">My Goals</span>
+              </div>
               <span id="myStats" class="badge">0 / 0</span>
             </div>
             <div class="progress-bar">
@@ -1225,25 +1300,9 @@
               Clear completed
             </button>
           </div>
-
-          <div class="goal-pane">
-            <div class="pane-header">
-              <span id="partnerGoalsTitle">Partner's Goals</span>
-              <span id="partnerStats" class="badge">0 / 0</span>
-            </div>
-            <div class="progress-bar">
-              <div id="partnerProgress" class="progress-fill"></div>
-            </div>
-            <div id="partnerTaskList" class="task-list">
-              <div class="empty-state">
-                Waiting for your partner to join &amp; add goals...
-              </div>
-            </div>
-          </div>
         </div>
       </section>
 
-      <!-- Chatbox -->
       <section class="card">
         <h2>
           Room Chat
@@ -1286,7 +1345,7 @@
           <input
             id="chatInput"
             type="text"
-            placeholder="Message your partner..."
+            placeholder="Message your room..."
             autocomplete="off"
             required />
           <button type="submit" class="primary">Send</button>
@@ -1325,7 +1384,6 @@
 
       const RING_CIRCUMFERENCE = 2 * Math.PI * 98;
 
-      // Elements
       const reactionLayer = document.getElementById("reactionLayer");
       const nameModal = document.getElementById("nameModal");
       const nameModalForm = document.getElementById("nameModalForm");
@@ -1372,6 +1430,7 @@
         "roomVisibilityBadge",
       );
 
+      const chimeToggleBtn = document.getElementById("chimeToggleBtn");
       const ringProgress = document.getElementById("ringProgress");
       const timerDisplay = document.getElementById("timerDisplay");
       const timerMode = document.getElementById("timerMode");
@@ -1391,6 +1450,9 @@
       );
 
       const presenceContainer = document.getElementById("presenceContainer");
+      const goalsGrid = document.getElementById("goalsGrid");
+      const goalsCountBadge = document.getElementById("goalsCountBadge");
+      const myAvatar = document.getElementById("myAvatar");
       const myGoalsTitle = document.getElementById("myGoalsTitle");
       const myStats = document.getElementById("myStats");
       const myProgress = document.getElementById("myProgress");
@@ -1399,11 +1461,6 @@
       const myTaskPriority = document.getElementById("myTaskPriority");
       const myTaskList = document.getElementById("myTaskList");
       const clearDoneBtn = document.getElementById("clearDoneBtn");
-
-      const partnerGoalsTitle = document.getElementById("partnerGoalsTitle");
-      const partnerStats = document.getElementById("partnerStats");
-      const partnerProgress = document.getElementById("partnerProgress");
-      const partnerTaskList = document.getElementById("partnerTaskList");
 
       const chatBox = document.getElementById("chatBox");
       const typingIndicator = document.getElementById("typingIndicator");
@@ -1441,6 +1498,50 @@
         applyTheme(themeIdx);
       });
 
+      let soundEnabled = localStorage.getItem("studyroom_sound") !== "off";
+      function updateSoundBtn() {
+        chimeToggleBtn.textContent = soundEnabled ? "🔔" : "🔇";
+        chimeToggleBtn.title = soundEnabled
+          ? "Timer chime on (click to mute)"
+          : "Timer chime muted (click to unmute)";
+      }
+      updateSoundBtn();
+      chimeToggleBtn.addEventListener("click", () => {
+        soundEnabled = !soundEnabled;
+        localStorage.setItem("studyroom_sound", soundEnabled ? "on" : "off");
+        updateSoundBtn();
+      });
+
+      function playChime() {
+        if (!soundEnabled) return;
+        try {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (!AudioCtx) return;
+          const ctx = new AudioCtx();
+          const now = ctx.currentTime;
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((freq, i) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.setValueAtTime(freq, now + i * 0.14);
+            gain.gain.setValueAtTime(0.001, now + i * 0.14);
+            gain.gain.exponentialRampToValueAtTime(0.14, now + i * 0.14 + 0.04);
+            gain.gain.exponentialRampToValueAtTime(
+              0.0001,
+              now + i * 0.14 + 1.25,
+            );
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + i * 0.14);
+            osc.stop(now + i * 0.14 + 1.3);
+          });
+          setTimeout(() => {
+            if (ctx.state !== "closed") ctx.close().catch(() => {});
+          }, 2000);
+        } catch (e) {}
+      }
+
       function spawnFloatingEmoji(emoji) {
         const el = document.createElement("div");
         el.className = "floating-emoji";
@@ -1450,7 +1551,14 @@
         setTimeout(() => el.remove(), 2300);
       }
 
-      // Custom timer sub-mode state
+      function getInitial(name) {
+        return (
+          String(name || "U")
+            .trim()
+            .charAt(0) || "U"
+        ).toUpperCase();
+      }
+
       const customSubState = {
         Studying: "Focus",
         Break: "Short",
@@ -1487,10 +1595,12 @@
         endTime: null,
         label: "Studying · Focus",
       };
+      let lastTimerChimedFor = null;
       let wasRunningLocally = false;
       let typingTimeout = null;
       let myCompletedIds = [];
       let lastPresenceData = {};
+      let lastTasksData = {};
       let lastTypingData = {};
       let seenReactions = new Set();
       let presenceDisconnectRef = null;
@@ -1674,8 +1784,14 @@
             0,
             Math.round((timerState.endTime - Date.now()) / 1000),
           );
-          if (left === 0 && wasRunningLocally) {
+          if (
+            left === 0 &&
+            wasRunningLocally &&
+            lastTimerChimedFor !== timerState.endTime
+          ) {
+            lastTimerChimedFor = timerState.endTime;
             wasRunningLocally = false;
+            playChime();
             if (isHost() && !isKicked) {
               set(ref(db, `rooms/${currentRoom}/timer`), {
                 ...timerState,
@@ -1720,6 +1836,7 @@
           Math.max(1, Math.min(720, Number(mins) || 25)),
         );
         const secs = cleanMins * 60;
+        lastTimerChimedFor = null;
         wasRunningLocally = false;
         set(ref(db, `rooms/${currentRoom}/timer`), {
           duration: secs,
@@ -1742,59 +1859,6 @@
               "'": "&#39;",
             })[c],
         );
-      }
-
-      function renderPresence(data) {
-        presenceContainer.innerHTML = "";
-        let partnerFound = false;
-
-        Object.entries(data || {}).forEach(([id, info]) => {
-          const isMe = id === userId;
-          const isThisHost = id === roomMeta.hostId;
-          if (!isMe && !partnerFound) {
-            partnerFound = true;
-            partnerGoalsTitle.textContent = `${info.name}'s Goals`;
-          }
-
-          const row = document.createElement("div");
-          row.className = "presence-item";
-          row.innerHTML = `
-          <span class="presence-name">
-            <span class="presence-dot ${escapeHtml(info.status)}"></span>
-            <span>${escapeHtml(info.name)} ${isMe ? "(you)" : ""}</span>
-            ${isThisHost ? `<span class="badge host">Host</span>` : ""}
-          </span>
-          <span class="presence-actions">
-            <span class="badge ${escapeHtml(info.status)}">${escapeHtml(info.status)}</span>
-            ${isHost() && !isMe ? `<button type="button" class="host-ghost make-host-btn" title="Transfer host role">Make Host</button>` : ""}
-            ${isHost() && !isMe ? `<button type="button" class="danger-ghost kick-btn" title="Remove from session">Kick</button>` : ""}
-          </span>
-        `;
-
-          const makeHostBtn = row.querySelector(".make-host-btn");
-          if (makeHostBtn) {
-            makeHostBtn.addEventListener("click", () => {
-              if (!isHost() || isKicked) return;
-              update(ref(db, `rooms/${currentRoom}/meta`), { hostId: id });
-            });
-          }
-
-          const kickBtn = row.querySelector(".kick-btn");
-          if (kickBtn) {
-            kickBtn.addEventListener("click", () => {
-              if (!isHost() || isKicked) return;
-              set(ref(db, `rooms/${currentRoom}/kicked/${id}`), Date.now());
-              remove(ref(db, `rooms/${currentRoom}/presence/${id}`));
-              remove(ref(db, `rooms/${currentRoom}/typing/${id}`));
-            });
-          }
-
-          presenceContainer.appendChild(row);
-        });
-
-        if (!partnerFound) {
-          partnerGoalsTitle.textContent = "Partner's Goals";
-        }
       }
 
       function renderTaskColumn(listEl, statsEl, progressEl, items, isMine) {
@@ -1848,6 +1912,94 @@
         });
       }
 
+      function renderAllGoals() {
+        const entries = Object.entries(lastTasksData || {});
+        const myItems = entries.filter(([, t]) => t.ownerId === userId);
+        renderTaskColumn(myTaskList, myStats, myProgress, myItems, true);
+
+        const otherUsers = Object.entries(lastPresenceData || {}).filter(
+          ([id]) => id !== userId,
+        );
+        const totalLists = 1 + otherUsers.length;
+        goalsCountBadge.textContent = `${totalLists} ${totalLists === 1 ? "list" : "lists"}`;
+
+        goalsGrid
+          .querySelectorAll(".other-goal-pane")
+          .forEach((el) => el.remove());
+
+        otherUsers.forEach(([uid, info]) => {
+          const userItems = entries.filter(([, t]) => t.ownerId === uid);
+          const pane = document.createElement("div");
+          pane.className = "goal-pane other-goal-pane";
+          pane.innerHTML = `
+          <div class="pane-header">
+            <div class="pane-user">
+              <span class="avatar">${escapeHtml(getInitial(info.name))}</span>
+              <span>${escapeHtml(info.name)}'s Goals</span>
+            </div>
+            <span class="badge other-stats">0 / 0</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill other-progress"></div>
+          </div>
+          <div class="task-list other-task-list"></div>
+        `;
+          renderTaskColumn(
+            pane.querySelector(".other-task-list"),
+            pane.querySelector(".other-stats"),
+            pane.querySelector(".other-progress"),
+            userItems,
+            false,
+          );
+          goalsGrid.appendChild(pane);
+        });
+      }
+
+      function renderPresence(data) {
+        presenceContainer.innerHTML = "";
+
+        Object.entries(data || {}).forEach(([id, info]) => {
+          const isMe = id === userId;
+          const isThisHost = id === roomMeta.hostId;
+
+          const row = document.createElement("div");
+          row.className = "presence-item";
+          row.innerHTML = `
+          <span class="presence-name">
+            <span class="presence-dot ${escapeHtml(info.status)}"></span>
+            <span class="avatar">${escapeHtml(getInitial(info.name))}</span>
+            <span>${escapeHtml(info.name)} ${isMe ? "(you)" : ""}</span>
+            ${isThisHost ? `<span class="badge host">Host</span>` : ""}
+          </span>
+          <span class="presence-actions">
+            <span class="badge ${escapeHtml(info.status)}">${escapeHtml(info.status)}</span>
+            ${isHost() && !isMe ? `<button type="button" class="host-ghost make-host-btn" title="Transfer host role">Make Host</button>` : ""}
+            ${isHost() && !isMe ? `<button type="button" class="danger-ghost kick-btn" title="Remove from session">Kick</button>` : ""}
+          </span>
+        `;
+
+          const makeHostBtn = row.querySelector(".make-host-btn");
+          if (makeHostBtn) {
+            makeHostBtn.addEventListener("click", () => {
+              if (!isHost() || isKicked) return;
+              update(ref(db, `rooms/${currentRoom}/meta`), { hostId: id });
+            });
+          }
+
+          const kickBtn = row.querySelector(".kick-btn");
+          if (kickBtn) {
+            kickBtn.addEventListener("click", () => {
+              if (!isHost() || isKicked) return;
+              set(ref(db, `rooms/${currentRoom}/kicked/${id}`), Date.now());
+              remove(ref(db, `rooms/${currentRoom}/presence/${id}`));
+              remove(ref(db, `rooms/${currentRoom}/typing/${id}`));
+            });
+          }
+
+          presenceContainer.appendChild(row);
+        });
+      }
+
       async function leaveCurrentRoom(transferHostIfNeeded = false) {
         if (userName && currentRoom) {
           if (transferHostIfNeeded && isHost()) {
@@ -1881,18 +2033,20 @@
         chatBox.innerHTML = "";
         typingIndicator.textContent = "";
         presenceContainer.innerHTML = "";
-        partnerGoalsTitle.textContent = "Partner's Goals";
         myCompletedIds = [];
         lastPresenceData = {};
+        lastTasksData = {};
         lastTypingData = {};
         seenReactions.clear();
         clearDoneBtn.classList.add("hidden");
+        lastTimerChimedFor = null;
         wasRunningLocally = false;
 
         currentRoom = nextRoom;
         window.location.hash = `room=${currentRoom}`;
         roomBadge.textContent = currentRoom;
         myGoalsTitle.textContent = `${userName}'s Goals`;
+        myAvatar.textContent = getInitial(userName);
         currentUserBadge.textContent = userName;
         kickedModal.classList.add("hidden");
 
@@ -1900,6 +2054,7 @@
         updateVisibilityBadge(roomMeta.visibility);
         syncHostControlsUI();
         updatePresence();
+        renderAllGoals();
 
         if (isHost()) {
           remove(ref(db, `rooms/${currentRoom}/kicked/${userId}`));
@@ -1934,19 +2089,28 @@
           (snap) => {
             lastPresenceData = snap.val() || {};
             renderPresence(lastPresenceData);
+            renderAllGoals();
           },
         );
 
         const unsubTimer = onValue(
           ref(db, `rooms/${currentRoom}/timer`),
           (snap) => {
-            timerState = snap.val() || {
+            const next = snap.val() || {
               duration: 1500,
               remaining: 1500,
               running: false,
               endTime: null,
               label: "Studying · Focus",
             };
+            if (
+              next.running &&
+              next.endTime &&
+              next.endTime !== timerState.endTime
+            ) {
+              lastTimerChimedFor = null;
+            }
+            timerState = next;
             renderTimer();
           },
         );
@@ -1954,22 +2118,8 @@
         const unsubTasks = onValue(
           ref(db, `rooms/${currentRoom}/tasks`),
           (snap) => {
-            const data = snap.val() || {};
-            const entries = Object.entries(data);
-
-            const myItems = entries.filter(([, t]) => t.ownerId === userId);
-            const partnerItems = entries.filter(
-              ([, t]) => t.ownerId !== userId,
-            );
-
-            renderTaskColumn(myTaskList, myStats, myProgress, myItems, true);
-            renderTaskColumn(
-              partnerTaskList,
-              partnerStats,
-              partnerProgress,
-              partnerItems,
-              false,
-            );
+            lastTasksData = snap.val() || {};
+            renderAllGoals();
           },
         );
 
@@ -2054,9 +2204,12 @@
           chatBox.innerHTML = "";
           typingIndicator.textContent = "";
           myTaskList.innerHTML = "";
-          partnerTaskList.innerHTML = "";
-          partnerGoalsTitle.textContent = "Partner's Goals";
+          goalsGrid
+            .querySelectorAll(".other-goal-pane")
+            .forEach((el) => el.remove());
+          goalsCountBadge.textContent = "1 list";
           myGoalsTitle.textContent = "My Goals";
+          myAvatar.textContent = "U";
           document.title = "StudyRoom — Co-Working & Focus";
           nameModal.classList.remove("hidden");
           checkRoomMetaForJoin(currentRoom);
@@ -2274,6 +2427,7 @@
           });
         } else {
           const base = rem > 0 ? rem : dur;
+          lastTimerChimedFor = null;
           wasRunningLocally = true;
           const endTime = Date.now() + base * 1000;
           set(timerRef, {
@@ -2289,6 +2443,7 @@
       resetBtn.addEventListener("click", () => {
         if (!isHost() || isKicked) return;
         const dur = Math.max(1, Number(timerState.duration) || 1500);
+        lastTimerChimedFor = null;
         wasRunningLocally = false;
         set(ref(db, `rooms/${currentRoom}/timer`), {
           ...timerState,
